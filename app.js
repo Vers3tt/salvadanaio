@@ -27,6 +27,7 @@ const DAY = 864e5;
 
 const P = {
   cart: '<circle cx="8" cy="20.5" r="1.2"/><circle cx="18" cy="20.5" r="1.2"/><path d="M2.5 3h2.2l2.4 11.6a1.6 1.6 0 0 0 1.6 1.3h9.1a1.6 1.6 0 0 0 1.6-1.2L21 7H5.6"/>',
+  box: '<rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/>',
   home: '<path d="M3.5 10.2 12 3.5l8.5 6.7"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V9"/>',
   bolt: '<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/>',
   car: '<path d="M4 16.5V12l2-5.2A1.5 1.5 0 0 1 7.4 6h9.2a1.5 1.5 0 0 1 1.4.8L20 12v4.5"/><path d="M3.5 12h17v4.5h-17z"/><path d="M6.5 16.5V19M17.5 16.5V19"/><circle cx="7.5" cy="14.2" r=".6"/><circle cx="16.5" cy="14.2" r=".6"/>',
@@ -415,7 +416,13 @@ let D = derive();
 // balance, but it counts only for its goal. What is not set aside still counts for every goal, as before.
 const goalSaved = () => S.settings.goalSaved || {};
 const savedFor = g => Math.max(0, goalSaved()[g.id] || 0);
-const allocated = () => Object.entries(goalSaved()).reduce((a, [id, v]) => a + (S.goals[id] && !S.goals[id].done ? Math.max(0, v) : 0), 0);
+const goalsAllocated = () => Object.entries(goalSaved()).reduce((a, [id, v]) => a + (S.goals[id] && !S.goals[id].done ? Math.max(0, v) : 0), 0);
+// Box deposito (settings.boxes = [{ id, name, icon, color, amount, created_at }]): money kept aside for anything, not tied to
+// a goal or an account. Like goalSaved it is not a movement: it stays in the balance, but no goal can use it.
+const boxes = () => (S.settings.boxes || []).filter(b => b && b.id);
+const boxById = id => boxes().find(b => b.id === id);
+const boxesTotal = () => boxes().reduce((a, b) => a + Math.max(0, b.amount || 0), 0);
+const allocated = () => goalsAllocated() + boxesTotal();
 const freeBalance = () => Math.max(0, D.total - allocated());
 const goalHave = g => savedFor(g) + freeBalance();
 const goalPct = g => Math.max(0, Math.min(100, goalHave(g) / g.price * 100));
@@ -492,7 +499,9 @@ function homeScreen() {
     ${duesIn().length ? `<p class="delta dues-line">${ic("clock", 13)}<b class="num">+${money(duesTotal(duesIn()))}</b> in arrivo, non ancora nel saldo</p>` : ""}
     ${accountsBlock()}
     ${balanceChart()}
-    ${allocated() ? `<p class="delta set-line">${ic("flag", 13)}di cui <b class="num">${money(allocated())}</b> messi da parte per gli obiettivi</p>` : ""}
+    ${goalsAllocated() ? `<p class="delta set-line">${ic("flag", 13)}di cui <b class="num">${money(goalsAllocated())}</b> messi da parte per gli obiettivi</p>` : ""}
+    ${boxesTotal() ? `<p class="delta set-line">${ic("box", 13)}di cui <b class="num">${money(boxesTotal())}</b> nei box deposito</p>` : ""}
+    ${allocated() ? `<p class="delta set-line">${ic("wallet", 13)}<b class="num">${money(freeBalance())}</b> liberi</p>` : ""}
     <p class="next">${next ? `Mancano <b class="num">${money(next.price - goalHave(next))}</b> per ${esc(next.name)}`
       : ready ? `${ready === 1 ? "Hai abbastanza per un obiettivo" : `Hai abbastanza per ${ready} obiettivi`}` : `Aggiungi un obiettivo per vedere quanto ti manca`}</p>
   </section>
@@ -501,6 +510,7 @@ function homeScreen() {
     <button class="act in" data-new="in">${ic("plus", 20)}Entrata</button>
   </div>`,
     dues: duesWidget,
+    boxes: boxesWidget,
     monthly: () => `<section class="section">
     <div class="sec-h"><h2>Mese per mese</h2></div>
     <div class="card monthly">${monthlyChart(months)}${monthSummary(months[selMonth])}</div>
@@ -858,7 +868,7 @@ function goalsScreen() {
   return `
   <header class="nav"><div><h1>Obiettivi</h1></div><div class="nav-r">${mascot()}</div></header>
   ${D.active.length ? `<div class="goal-grid">${D.active.map(goalCard).join("")}<button class="gcard gadd" data-goal-new>${ic("plus", 24)}<span>Nuovo obiettivo</span></button></div>
-    <p class="hint">${allocated() ? `Ogni obiettivo usa i soldi liberi del saldo (${money(freeBalance())}) più quelli che hai messo da parte apposta per lui.` : `Ogni obiettivo si confronta con tutto il saldo (${money(D.total)}).`} Quando ne compri uno il saldo scende e gli altri si aggiornano.</p>`
+    <p class="hint">${allocated() ? `Ogni obiettivo usa i soldi liberi del saldo (${money(freeBalance())}) più quelli che hai messo da parte apposta per lui.${boxesTotal() ? " I box deposito non contano." : ""}` : `Ogni obiettivo si confronta con tutto il saldo (${money(D.total)}).`} Quando ne compri uno il saldo scende e gli altri si aggiornano.</p>`
   : emptyCard("flag", "Nessun obiettivo", "Scrivi cosa vuoi comprare e quanto costa. Tutto il saldo lo fa avanzare.", `<button class="save small" data-goal-new>Nuovo obiettivo</button>`)}
   ${D.done.length ? `<div class="group-h" style="margin-top:28px"><span>Già comprati</span><span>${D.done.length}</span></div>
     <div class="list">${D.done.map(g => `<button class="row" data-goal="${esc(g.id)}">
@@ -892,6 +902,7 @@ function moreScreen() {
     <button class="cell btn" data-more="wage"><span>Quanto ti costa davvero</span><span>${S.settings.hourly ? esc(money(S.settings.hourly)) + "/ora" : "Imposta"}</span></button>
     <button class="cell btn" data-check><span>Allinea il saldo</span><span>${esc(CHECK_EVERY.find(c => c[0] === checkEvery())[1])}</span></button>
     <button class="cell btn" data-more="accounts"><span>Conti</span><span>${accounts().length || "Nessuno"}</span></button>
+    <button class="cell btn" data-more="boxes"><span>Box deposito</span><span>${boxes().length ? esc(money(boxesTotal())) : "Nessuno"}</span></button>
     <button class="cell btn" data-more="cats"><span>Categorie</span><span>${S.settings.cats ? "Personalizzate" : "Quelle di Keepo"}</span></button>
     <button class="cell btn" data-more="budgets"><span>Budget mensili</span><span>${Object.keys(S.settings.budgets || {}).filter(k => S.settings.budgets[k] > 0).length || "Nessuno"}</span></button>
     <button class="cell btn" data-more="dues"><span>Da ricevere e da dare</span><span>${dues().length || "Nessuno"}</span></button>
@@ -1806,6 +1817,105 @@ function setAsideSheet(g, dir) {
   });
 }
 
+/* ============ box deposito ============ */
+const BOX_PRESETS = [["Emergenze", "heart"], ["Vacanze", "plane"], ["Tasse", "receipt"], ["Regali", "gift"], ["Auto", "car"], ["Casa", "home"]];
+function saveBoxes(list) { snapshotReached(); saveSettings({ boxes: list }); celebrateIfReached(); }   // freeing or locking money changes what goals can use
+function putBox(b) { saveBoxes(boxById(b.id) ? boxes().map(x => x.id === b.id ? b : x) : [...boxes(), b]); }
+function delBox(id) { saveBoxes(boxes().filter(b => b.id !== id)); }
+function boxAdd(id, v) { const b = boxById(id); if (b) putBox({ ...b, amount: Math.max(0, (b.amount || 0) + v) }); }
+const boxIco = b => `<span class="ico" style="background:${esc(b.color)};color:#fff">${ic(b.icon || "box", 20)}</span>`;
+function boxesWidget() {
+  const list = boxes(), short = allocated() - Math.max(0, D.total);
+  if (!list.length) return `<section class="section">
+    <div class="sec-h"><h2>Box deposito</h2></div>
+    <div class="card empty"><span class="empty-ico">${ic("box", 26)}</span><b>Metti via dei soldi</b><span>Emergenze, vacanze, tasse: crea un box e mettici quello che non vuoi toccare. Resta nel saldo, ma non conta tra i soldi liberi.</span>
+    <button class="save small" data-box-new>Nuovo box</button></div></section>`;
+  return `<section class="section">
+    <div class="sec-h"><h2>Box deposito</h2></div>
+    <p class="sec-note">Da parte <b class="num">${money(boxesTotal())}</b> · liberi <b class="num">${money(freeBalance())}</b></p>
+    ${short > 0 ? `<p class="sec-note neg">Tra box e obiettivi hai messo da parte ${money(short)} più del saldo: togli qualcosa.</p>` : ""}
+    <div class="box-grid">${list.map(b => `<button class="boxc" data-box="${esc(b.id)}">${boxIco(b)}<span>${esc(b.name)}</span><b class="num">${money(b.amount || 0)}</b></button>`).join("")}
+      <button class="boxc gadd" data-box-new>${ic("plus", 22)}<span>Nuovo box</span></button></div>
+  </section>`;
+}
+function boxSheet(id) {
+  const b = boxById(id); if (!b) return;
+  sheet(`<div class="sheet-h"><button class="l" id="bEdit">Modifica</button><h3></h3><button class="r" data-x>Fine</button></div>
+    <div class="detail box-detail">${boxIco(b)}<h2>${esc(b.name)}</h2><p class="box-amt num">${money(b.amount || 0)}</p></div>
+    <div class="btnrow box-btns"><button class="save ghost" id="bOut"${b.amount > 0 ? "" : " disabled"}>${ic("minus", 18)}Togli</button><button class="save" id="bIn">${ic("plus", 18)}Metti</button></div>
+    <p class="hint">Liberi adesso: ${esc(money(freeBalance()))}. I soldi nel box restano nel saldo e sui tuoi conti, ma gli obiettivi non li usano. Se li spendi, toglili dal box e segna l'uscita.</p>`, (sh, close) => {
+    sh.querySelector("[data-x]").onclick = close;
+    $("#bEdit").onclick = () => boxEditSheet(b);
+    $("#bIn").onclick = () => boxMoveSheet(b, 1);
+    $("#bOut").onclick = () => boxMoveSheet(b, -1);
+  });
+}
+function boxMoveSheet(b, dir) {
+  const max = dir > 0 ? freeBalance() : b.amount || 0;
+  const quick = [1000, 5000, 10000].filter(v => v < max).concat(max ? [max] : []);
+  sheet(`<div class="sheet-h"><button class="l" data-x>Annulla</button><h3>${dir > 0 ? "Metti nel box" : "Togli dal box"}</h3><button class="r" id="bmGo">Fatto</button></div>
+    <p class="hint" style="margin:0 4px 12px">${esc(b.name)}. ${dir > 0 ? "Liberi adesso" : "Nel box"}: ${esc(money(max))}.</p>
+    <div class="fields"><div class="field"><label for="bmAmt">Importo</label><input id="bmAmt" inputmode="decimal" placeholder="0,00" style="text-align:right"></div></div>
+    <div class="accs">${quick.map(v => `<button class="achip" data-bm="${v}">${v === max ? (dir > 0 ? "Tutti i liberi · " : "Tutti · ") : ""}${esc(money(v))}</button>`).join("")}</div>`, (sh, close) => {
+    sh.querySelector("[data-x]").onclick = () => { close(); boxSheet(b.id); };
+    sh.addEventListener("click", e => { const q = e.target.closest("[data-bm]"); if (q) $("#bmAmt").value = centsToInput(+q.dataset.bm); });
+    setTimeout(() => $("#bmAmt")?.focus(), 250);
+    $("#bmGo").onclick = () => {
+      const v = parseAmt($("#bmAmt").value), cap = dir > 0 ? freeBalance() : boxById(b.id)?.amount || 0;
+      if (!v) { toast("Scrivi l'importo"); return; }
+      if (v > cap) { toast(dir > 0 ? `Hai solo ${money(cap)} liberi` : `Nel box ci sono ${money(cap)}`); return; }
+      close(); boxAdd(b.id, dir * v);
+      toast(dir > 0 ? `${money(v)} nel box ${b.name}` : `${money(v)} di nuovo liberi`, () => boxAdd(b.id, -dir * v));
+      mascotReact(dir > 0 ? "jump" : "squish");
+    };
+  });
+}
+function boxEditSheet(existing) {
+  let icon = existing?.icon || "box", color = existing?.color || ACC_COLORS[(boxes().length + 1) % ACC_COLORS.length];
+  sheet(`<div class="sheet-h"><button class="l" data-x>Annulla</button><h3>${existing ? "Modifica box" : "Nuovo box"}</h3><button class="r" id="bSave">Salva</button></div>
+    ${existing ? "" : `<div class="accs">${BOX_PRESETS.filter(([n]) => !boxes().some(b => norm(b.name) === norm(n))).map(([n, i]) => `<button class="achip" data-bpre="${n}" data-bpi="${i}">${ic(i, 15)}${n}</button>`).join("")}</div>`}
+    <div class="fields">
+      <div class="field"><input id="bName" placeholder="Nome del box, es. Emergenze" maxlength="30" value="${esc(existing?.name || "")}"></div>
+      ${existing ? "" : `<div class="field"><label for="bStart">Metti subito €</label><input id="bStart" inputmode="decimal" placeholder="0,00" style="text-align:right"></div>`}
+    </div>
+    ${existing ? "" : `<p class="hint">Facoltativo. Liberi adesso: ${esc(money(freeBalance()))}.</p>`}
+    <div class="group-h"><span>Colore</span></div><div class="colors" id="bColors"></div>
+    <div class="group-h"><span>Icona</span></div><div class="caticons" id="bIcons"></div>
+    ${existing ? `<button class="save danger" id="bDel" style="margin-top:18px">Elimina box</button><div id="bDelBox"></div>` : ""}`, (sh, close) => {
+    const draw = () => {
+      $("#bColors").innerHTML = ACC_COLORS.map(c => `<button class="cdot" data-color="${c}" aria-pressed="${c === color}" style="background:${c}" aria-label="Colore"></button>`).join("");
+      $("#bIcons").innerHTML = ["box", ...CAT_ICONS].map(k => `<button class="caticon" data-icon="${k}" aria-pressed="${k === icon}" aria-label="Icona ${k}">${ic(k, 22)}</button>`).join("");
+    };
+    draw();
+    sh.querySelector("[data-x]").onclick = () => { close(); if (existing) boxSheet(existing.id); };
+    sh.addEventListener("click", e => {
+      const c = e.target.closest("[data-color]"), i = e.target.closest("[data-icon]"), p = e.target.closest("[data-bpre]");
+      if (c) { color = c.dataset.color; draw(); }
+      if (i) { icon = i.dataset.icon; draw(); }
+      if (p) { $("#bName").value = p.dataset.bpre; icon = p.dataset.bpi; draw(); $("#bStart")?.focus(); }
+    });
+    if (!existing) setTimeout(() => $("#bName")?.focus(), 250);
+    $("#bSave").onclick = () => {
+      const name = $("#bName").value.trim().replace(/\s+/g, " "), start = parseAmt($("#bStart")?.value);
+      if (!name) { toast("Scrivi il nome del box"); $("#bName").focus(); return; }
+      if (boxes().some(b => b.id !== existing?.id && norm(b.name) === norm(name))) { toast(`C'è già un box ${name}`); return; }
+      if (start > freeBalance()) { toast(`Hai solo ${money(freeBalance())} liberi`); return; }
+      close();
+      // the amount comes from the current box, not from when the sheet was opened
+      putBox(existing ? { ...existing, ...boxById(existing.id), name, icon, color } : { id: uuid(), name, icon, color, amount: start, created_at: Date.now() });
+      toast(existing ? "Box aggiornato" : start ? `${name}: ${money(start)} da parte` : `Box ${name} creato`);
+      if (!existing) mascotReact("jump");
+    };
+    if (existing) $("#bDel").onclick = () => {
+      $("#bDel").hidden = true;
+      $("#bDelBox").innerHTML = `<div class="confirm"><p>Eliminare "${esc(existing.name)}"?${existing.amount > 0 ? ` I ${esc(money(existing.amount))} che contiene tornano liberi.` : ""}</p>
+        <div class="btnrow"><button class="save ghost" id="bNo">Annulla</button><button class="save" style="background:var(--neg);color:#fff" id="bYes">Elimina</button></div></div>`;
+      $("#bNo").onclick = () => { $("#bDelBox").innerHTML = ""; $("#bDel").hidden = false; };
+      $("#bYes").onclick = () => { const c = { ...boxById(existing.id) }; close(); delBox(existing.id); toast("Box eliminato", () => putBox(c)); };
+    };
+  });
+}
+
 /* ============ da ricevere / da dare ============ */
 // Money you are waiting for (a Vinted sale, a friend who owes you) or that you owe. It lives in the
 // settings JSON, never among the transactions: it is not in the balance, the charts or "Saldo Keepo"
@@ -2288,7 +2398,8 @@ function demoState() {
   const nextRent = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + 1, 9).getTime();
   const rec = { "d-rec": { id: "d-rec", type: "out", amount: 39000, cat: "Casa", note: "Affitto", freq: "month", next_ts: nextRent, active: true, created_at: now - 90 * DAY } };
   return { tx, goals, rec, pending: [], mode: "local", lastSync: now,
-    settings: { onboarded: true, accounts: accs, budgets: { Ristoranti: 6000, Shopping: 8000 }, hourly: 1050, wageMode: "month", monthly: 145000, weekHours: "38",
+    settings: { onboarded: true, accounts: accs, budgets: { Ristoranti: 6000, Shopping: 8000 }, boxes: [{ id: "d-box1", name: "Emergenze", icon: "heart", color: "#0E9F8E", amount: 30000, created_at: now - 50 * DAY }, { id: "d-box2", name: "Vacanze", icon: "plane", color: "#2F6FE4", amount: 12000, created_at: now - 30 * DAY }],
+      hourly: 1050, wageMode: "month", monthly: 145000, weekHours: "38",
       dues: [{ id: "d-due1", dir: "in", amount: 3500, who: "Vinted", note: "Giacca di jeans", account: "a-rev", due: now + 2 * DAY, tx: null, created_at: now - 3 * DAY },
              { id: "d-due2", dir: "in", amount: 1250, who: "Marco", note: "Pizzeria da Gino", account: "a-hype", due: null, tx: null, created_at: now - 6 * DAY }] } };
 }
@@ -2699,14 +2810,14 @@ function transferSheet() {
 // The Home is a set of widgets you can move and hide. Ported from the interaction of 21st.dev's
 // "Draggable Widget Grid": mouse and pen drag at once, touch needs a long press (so the page still
 // scrolls), keyboard uses Alt + arrows, and every move is animated. On desktop there are two columns.
-const WIDGETS = { balance: "Saldo", dues: "Da ricevere", monthly: "Mese per mese", cats: "Dove vanno i soldi", goals: "Obiettivi", recent: "Ultimi movimenti" };
-const HL_DEFAULT = { order: ["balance", "dues", "monthly", "cats", "goals", "recent"], col: { balance: "a", dues: "b", monthly: "a", cats: "b", goals: "b", recent: "b" } };
+const WIDGETS = { balance: "Saldo", dues: "Da ricevere", boxes: "Box deposito", monthly: "Mese per mese", cats: "Dove vanno i soldi", goals: "Obiettivi", recent: "Ultimi movimenti" };
+const HL_DEFAULT = { order: ["balance", "dues", "boxes", "monthly", "cats", "goals", "recent"], col: { balance: "a", dues: "b", boxes: "b", monthly: "a", cats: "b", goals: "b", recent: "b" } };
 // ready-made layouts, one tap in edit mode
 const HL_PRESETS = [
-  { id: "full", name: "Completa", text: "Tutto in vista", order: ["balance", "dues", "monthly", "cats", "goals", "recent"], col: HL_DEFAULT.col, hidden: [] },
-  { id: "essential", name: "Essenziale", text: "Saldo e ultimi movimenti", order: ["balance", "dues", "recent", "goals", "monthly", "cats"], col: { balance: "a", dues: "b", recent: "b", goals: "b", monthly: "a", cats: "b" }, hidden: ["goals", "monthly", "cats"] },
-  { id: "goals", name: "Obiettivi prima", text: "Per chi mette da parte", order: ["balance", "goals", "dues", "recent", "cats", "monthly"], col: { balance: "a", goals: "b", dues: "b", recent: "b", cats: "a", monthly: "a" }, hidden: ["monthly"] },
-  { id: "spending", name: "Controllo spese", text: "Budget e mesi davanti", order: ["balance", "cats", "monthly", "dues", "recent", "goals"], col: { balance: "a", cats: "b", monthly: "a", dues: "b", recent: "b", goals: "b" }, hidden: ["goals"] }
+  { id: "full", name: "Completa", text: "Tutto in vista", order: ["balance", "dues", "boxes", "monthly", "cats", "goals", "recent"], col: HL_DEFAULT.col, hidden: [] },
+  { id: "essential", name: "Essenziale", text: "Saldo e ultimi movimenti", order: ["balance", "dues", "recent", "boxes", "goals", "monthly", "cats"], col: { balance: "a", boxes: "b", dues: "b", recent: "b", goals: "b", monthly: "a", cats: "b" }, hidden: ["boxes", "goals", "monthly", "cats"] },
+  { id: "goals", name: "Obiettivi prima", text: "Per chi mette da parte", order: ["balance", "goals", "boxes", "dues", "recent", "cats", "monthly"], col: { balance: "a", boxes: "b", goals: "b", dues: "b", recent: "b", cats: "a", monthly: "a" }, hidden: ["monthly"] },
+  { id: "spending", name: "Controllo spese", text: "Budget e mesi davanti", order: ["balance", "cats", "monthly", "dues", "recent", "boxes", "goals"], col: { balance: "a", boxes: "b", cats: "b", monthly: "a", dues: "b", recent: "b", goals: "b" }, hidden: ["boxes", "goals"] }
 ];
 let editHome = false, hlDrag = null;
 const isWide = () => matchMedia("(min-width: 900px)").matches;
@@ -2725,7 +2836,7 @@ function presetOf(L) {
 }
 // tiny drawing of a preset: the widgets as blocks in their columns (one column on the phone)
 function presetThumb(p) {
-  const vis = p.order.filter(k => !p.hidden.includes(k)), h = { balance: 14, dues: 8, monthly: 9, cats: 11, goals: 9, recent: 10 };
+  const vis = p.order.filter(k => !p.hidden.includes(k)), h = { balance: 14, dues: 8, boxes: 8, monthly: 9, cats: 11, goals: 9, recent: 10 };
   const col = list => `<i>${list.map(k => `<u class="${k === "balance" ? "b" : ""}" style="height:${h[k]}px"></u>`).join("")}</i>`;
   return `<span class="pthumb" aria-hidden="true">${isWide() ? col(vis.filter(k => p.col[k] === "a")) + col(vis.filter(k => p.col[k] === "b")) : col(vis)}</span>`;
 }
@@ -3272,6 +3383,8 @@ document.addEventListener("click", e => {
   }
   if (e.target.closest("[data-budgets]") && !e.target.closest(".sheet")) { budgetSheet(); return; }
   if (!e.target.closest(".sheet")) {
+    if (e.target.closest("[data-box-new]")) { boxEditSheet(); return; }
+    const bx = e.target.closest("[data-box]"); if (bx) { boxSheet(bx.dataset.box); return; }
     const dn = e.target.closest("[data-due-new]"); if (dn) { dueSheet(null, { dir: dn.dataset.dueNew }); return; }
     const dd = e.target.closest("[data-due-done]");
     if (dd) {
@@ -3308,7 +3421,7 @@ document.addEventListener("click", e => {
     else if (a === "budgets") budgetSheet();
     else if (a === "recurring") recurringSheet();
     else if (a === "tour") { setTab("home"); setTimeout(startTour, 350); }
-    else if (a === "dues") { const L = homeLayout(); if (L.hidden.includes("dues")) { L.hidden = L.hidden.filter(k => k !== "dues"); saveLayout(L); } setTab("home"); setTimeout(() => document.querySelector('[data-w="dues"]')?.scrollIntoView({ behavior: "smooth", block: "center" }), 60); }
+    else if (a === "dues" || a === "boxes") { const L = homeLayout(); if (L.hidden.includes(a)) { L.hidden = L.hidden.filter(k => k !== a); saveLayout(L); } setTab("home"); setTimeout(() => document.querySelector(`[data-w="${a}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60); }
     else if (a === "password") passwordSheet(false);
     else if (a === "delete") deleteAccountSheet();
     else if (a === "siri") siriSheet();
@@ -3376,7 +3489,7 @@ let splashOn = !!document.getElementById("splash"), authHeld = false;
 })();
 
 /* ============ boot ============ */
-if (DEMO) { document.documentElement.classList.add("demo"); const z = +new URLSearchParams(location.search).get("zoom"); if (z) { document.documentElement.style.zoom = z; document.documentElement.classList.add("demo-zoom"); } render(); setTimeout(demoScene, 50); window.__keepo = { txSheet, goalSheet, goalEditSheet, accountsSheet, budgetSheet, siriSheet, wageSheet, transferSheet, splitSheet, recurringSheet, setTab, mascotSay, render }; }
+if (DEMO) { document.documentElement.classList.add("demo"); const z = +new URLSearchParams(location.search).get("zoom"); if (z) { document.documentElement.style.zoom = z; document.documentElement.classList.add("demo-zoom"); } render(); setTimeout(demoScene, 50); window.__keepo = { boxSheet, boxEditSheet, txSheet, goalSheet, goalEditSheet, accountsSheet, budgetSheet, siriSheet, wageSheet, transferSheet, splitSheet, recurringSheet, setTab, mascotSay, render }; }
 else if (cfg.supabaseUrl && cfg.supabaseAnonKey && S.mode !== "local") startCloud();
 else { render(); runRecurring(); runInterest(); }
 (function quickFromUrl() {
