@@ -534,6 +534,7 @@ function homeScreen() {
   return `
   <header class="nav brandnav"><div><small>${esc(dateTitle())}</small><h1>Keepo</h1></div><div class="nav-r">${editHome ? "" : `<button class="nav-btn ghost" data-hl-edit aria-label="Personalizza la Home" title="Personalizza la Home">${ic("layout", 19)}</button>`}${mascot()}</div></header>
   <div id="syncBadge"></div>
+  ${newsNotice()}
   ${iconNotice()}
   ${checkNotice()}
   ${homeGrid(W)}
@@ -2241,7 +2242,7 @@ function onboardingAction(a) {
   if (start) putTx({ id: uuid(), type: "in", amount: start, cat: "Altro", note: "Saldo iniziale", ts: Date.now() });
   if (a === "done" && obData.goal?.trim()) putGoal({ id: uuid(), name: obData.goal.trim(), price: parseAmt(obData.price), img: null, url: null, deadline: null, done: false, done_at: null, created_at: Date.now() });
   obStep = 0; obData = {};
-  saveSettings({ onboarded: true });
+  saveSettings({ onboarded: true, newsSeen: NEWS.id });   // for a new user nothing is "new"
   setTab("home"); mascotReact("jump");
 }
 
@@ -2370,6 +2371,17 @@ function iconNotice() {
       <li>Apri <b>vers3tt.github.io/salvadanaio</b> in Safari → Condividi → <b>Aggiungi alla schermata Home</b>.</li>
       ${cloud ? "<li>Apri Keepo e accedi con la tua email.</li>" : "<li>Apri Keepo e usa Altro → Importa backup.</li>"}</ol>` : ""}
     <div class="notice-acts">${iconSteps ? "" : `<button class="link" data-icon-steps>Come si fa</button>`}<button class="link muted" data-icon-ok>Ho capito</button></div></div></div>`;
+}
+
+/* ============ novità ============ */
+// "Nuovo aggiornamento" card in Home, shown until closed (once per account, not per device).
+// For the next one change id, title and text; `more` is the Altro entry opened by "Provalo" (data-more).
+const NEWS = { id: "box-deposito", icon: "box", title: "Arrivano i box deposito", text: "Metti via dei soldi per emergenze, vacanze o tasse: restano nel saldo, ma non contano tra quelli liberi.", more: "boxes" };
+function newsNotice() {
+  if (S.settings.newsSeen === NEWS.id || !D.txs.length || (DEMO && !new URLSearchParams(location.search).has("news"))) return "";
+  return `<div class="card notice check"><span class="ico">${ic(NEWS.icon, 22)}</span>
+    <div><small class="news-tag">Nuovo aggiornamento</small><b>${esc(NEWS.title)}</b><span>${esc(NEWS.text)}</span>
+    <div class="notice-acts"><button class="link" data-news-ok data-more="${NEWS.more}">Provalo</button><button class="link muted" data-news-ok>Ho capito</button></div></div></div>`;
 }
 
 /* ============ demo ============ */
@@ -3371,6 +3383,7 @@ document.addEventListener("click", e => {
   const hh = e.target.closest("[data-hl-hide]"); if (hh) { const L = homeLayout(); L.hidden.push(hh.dataset.hlHide); saveLayout(L); return; }
   const hs = e.target.closest("[data-hl-show]"); if (hs) { const L = homeLayout(); L.hidden = L.hidden.filter(k => k !== hs.dataset.hlShow); saveLayout(L); return; }
   if (e.target.closest("[data-check-later]")) { saveSettings({ checkSnooze: Date.now() + 2 * DAY }); return; }
+  if (e.target.closest("[data-news-ok]")) saveSettings({ newsSeen: NEWS.id });   // no return: "Provalo" goes on to its data-more below
   if (e.target.closest("[data-icon-steps]")) { iconSteps = true; render(); return; }
   if (e.target.closest("[data-icon-ok]")) { try { localStorage.setItem(LS + ".iconv", String(ICON_VERSION)); } catch {} render(); return; }
   const it = e.target.closest("[data-interest]");
