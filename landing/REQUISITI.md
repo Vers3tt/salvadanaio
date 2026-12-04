@@ -71,6 +71,16 @@ presi da 21st, stile di Keepo:
 
 Tutto riscritto in HTML/CSS/JS senza librerie. Screenshot rigenerabili con `?demo&scene=<nome>` a 390×844, 2x, chiaro e scuro.
 
+## Posizionamento (cosa ci distingue)
+
+Deciso con l'utente: unire due cose che le altre app di solito non hanno.
+
+- **Gancio: quanto ti costa davvero.** Ogni spesa e ogni obiettivo in ore o giorni di lavoro (`workTime` in `app.js`).
+  Nella landing c'è un calcolatore subito dopo la hero, con la stessa formula dell'app.
+- **Cuore: desideri e prezzo giusto.** Obiettivi su tutto il saldo, link del prodotto, prezzo ricontrollato ogni mattina,
+  avviso quando è il più basso visto.
+- Titolo: "Sai quanto ti costa. Compri quando conviene." Le funzioni classiche (saldo, conti, budget) vengono dopo.
+
 ## Vincoli tecnici
 
 - HTML/CSS/JS statico, nessuna build (come il resto del repo). Componenti React di 21st riscritti in vanilla.

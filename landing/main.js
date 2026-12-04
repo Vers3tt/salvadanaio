@@ -66,6 +66,42 @@
     animate(d, willOpen);
   }));
 
+  // calcolatore: stessa formula dell'app (workTime e wageSheet in app.js)
+  const cPrice = $("#cPrice"), cMonth = $("#cMonth"), cHours = $("#cHours"), cTime = $("#cTime"), cHint = $("#cHint");
+  if (cPrice) {
+    // "1.450" e "1450" = mille e quattrocentocinquanta; "129,99" e "129.99" = centoventinove e novantanove
+    const num = v => {
+      let s = String(v).replace(/\s|€/g, "");
+      s = s.includes(",") || !/\.\d{1,2}$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s;
+      return parseFloat(s) || 0;
+    };
+    const eur = n => n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    const fmt = mins => {
+      if (mins < 1) return "meno di un minuto";
+      if (mins < 60) return `${mins} min`;
+      if (mins < 8 * 60) { const h = Math.floor(mins / 60), m = mins % 60; return m ? `${h} h ${m} min` : `${h} h`; }
+      const days = mins / (8 * 60);
+      return days < 10 ? `${days.toFixed(1).replace(".", ",").replace(",0", "")} giorni` : `${Math.round(days)} giorni`;
+    };
+    let last = "";
+    const calc = () => {
+      const price = num(cPrice.value), monthly = num(cMonth.value), hours = num(cHours.value) || 40;
+      const hourly = monthly / (hours * 52 / 12);
+      const out = price && hourly ? fmt(Math.round(price / hourly * 60)) : "…";
+      if (out !== last) { cTime.textContent = out; last = out; if (!reduce) { cTime.classList.remove("tick"); void cTime.offsetWidth; cTime.classList.add("tick"); } }
+      cHint.textContent = hourly ? `Circa ${eur(hourly)} netti all'ora. Un caffè da 1,20 € sono ${Math.max(1, Math.round(1.2 / hourly * 60))} minuti di lavoro.` : "Scrivi quanto guadagni al mese.";
+    };
+    [cPrice, cMonth, cHours].forEach(i => i.addEventListener("input", () => {
+      if (i === cPrice) $$(".presets button").forEach(b => b.setAttribute("aria-pressed", "false"));
+      calc();
+    }));
+    $$(".presets button").forEach(b => b.addEventListener("click", () => {
+      $$(".presets button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      cPrice.value = b.dataset.price; calc();
+    }));
+    calc();
+  }
+
   // mascotte: salta quando la tocchi, quella in alto dice anche una frase
   const lines = [
     "Ciao! Sono Keepo. Ti dico io quando un prezzo scende.",
