@@ -3,18 +3,18 @@
    il prodotto vero in primo piano (MacBook Pro M5 argento e iPhone), una fascia scura per Mac + iPhone e privacy.
    Colori dall'app: inchiostro navy, verde dei soldi in entrata. */
 :root{
-  --bg:#F2F3F6; --card:#FFFFFF; --soft:#E6E8EE; --soft-h:#DCDFE7;
-  --ink:#0E1630; --ink2:#5A6378; --ink3:#8A92A6; --hair:rgba(14,22,48,.10);
+  --bg:#F3F5F9; --card:#FFFFFF; --soft:#E9EDF4; --soft-h:#DFE4EE;
+  --ink:#111C38; --ink2:#5E6984; --ink3:#A4ACBF; --hair:rgba(16,28,60,.09); --on-ink:#FFFFFF;
   --navy:#162448; --green:#18795C;
-  --dark:#070B15; --dcard:#121A2E; --dink:#F4F6FA; --dink2:#8F98AE; --dgreen:#5CCBA3;
+  --dark:#080D1A; --dcard:#121A2E; --dink:#EDF1FA; --dink2:#97A2BC; --dgreen:#5CCBA3;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
   --font-d:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
   --wrap:1180px; --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0B1020; --card:#141C31; --soft:#1C2540; --soft-h:#25304F; --ink:#F4F6FA; --ink2:#A4ACC0; --ink3:#737C93; --hair:rgba(244,246,250,.10);
-    --navy:#F4F6FA; --green:#5CCBA3; --dark:#04070F; --dcard:#10182B; color-scheme:dark}
+  :root{--bg:#080D1A; --card:#121A2E; --soft:#1C2640; --soft-h:#25304F; --ink:#EDF1FA; --ink2:#97A2BC; --ink3:#56617C; --hair:rgba(200,215,255,.09); --on-ink:#0B1226;
+    --navy:#EDF1FA; --green:#5CCBA3; --dark:#04070F; --dcard:#10182B; color-scheme:dark}
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:72px}
@@ -29,7 +29,7 @@ button{font:inherit;color:inherit}
 .skip:focus{top:12px}
 .wrap{width:min(var(--wrap),calc(100% - 48px));margin-inline:auto}
 .center{text-align:center}
-.dim{color:var(--ink3)}
+.dim{color:var(--ink2)}
 @media (max-width:600px){.wrap{width:calc(100% - 36px)}}
 
 /* titoli */
@@ -39,19 +39,19 @@ button{font:inherit;color:inherit}
 .sub b{color:var(--ink);font-weight:600}
 .sub a{color:var(--ink);font-weight:600}
 .narrow{max-width:600px;margin-inline:auto}
-.fine{color:var(--ink3);font-size:13.5px;margin-top:14px}
+.fine{color:var(--ink2);font-size:13.5px;margin-top:14px}
 
 /* bottoni a pillola */
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:14px;font:600 16px/1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:transform .15s var(--ease),background .2s,box-shadow .2s;touch-action:manipulation}
 .pill:active{transform:scale(.97)}
 .pill svg{transition:transform .2s var(--ease)}
 .pill:hover svg{transform:translateX(3px)}
-.pill-dark{background:#0B0F1A;color:#fff;box-shadow:0 10px 24px -10px rgba(11,15,26,.55)}
-.pill-dark:hover{background:#1B2236}
+.pill-dark{background:var(--ink);color:var(--on-ink);box-shadow:0 10px 24px -10px rgba(17,28,56,.55)}
+.pill-dark:hover{background:var(--navy-2,#26386A)}
 .pill-soft{background:var(--soft);color:var(--ink)}
 .pill-soft:hover{background:var(--soft-h)}
 .pill.small{min-height:40px;padding:0 16px;font-size:14.5px;border-radius:12px;box-shadow:none}
-@media (prefers-color-scheme:dark){.pill-dark{background:#F4F6FA;color:#0B0F1A;box-shadow:none}.pill-dark:hover{background:#fff}}
+@media (prefers-color-scheme:dark){.pill-dark{box-shadow:none}.pill-dark:hover{background:#fff}}
 
 /* barra in alto */
 .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit}
 .hero-in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero h1{font:700 clamp(64px,8.6vw,118px)/.95 var(--font-d);letter-spacing:-.05em}
 .tagline{font:600 clamp(21px,2.1vw,27px)/1.25 var(--font-d);letter-spacing:-.02em;margin-top:22px}
-.tagline span{color:var(--ink3)}
+.tagline span{color:var(--ink2)}
 .lead{color:var(--ink2);font-size:16.5px;line-height:1.6;margin-top:18px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .ctas.center{justify-content:center}
@@ -128,7 +128,7 @@ button{font:inherit;color:inherit}
 .track::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(960px,86vw);scroll-snap-align:start;background:var(--card);border-radius:32px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;
   padding:clamp(28px,4vw,56px) clamp(28px,5vw,72px);min-height:560px;overflow:hidden;box-shadow:0 1px 2px rgba(14,22,48,.04),0 20px 50px -30px rgba(14,22,48,.25)}
-.card p{font:600 clamp(21px,2.1vw,26px)/1.3 var(--font-d);letter-spacing:-.015em;color:var(--ink3);max-width:400px}
+.card p{font:600 clamp(21px,2.1vw,26px)/1.3 var(--font-d);letter-spacing:-.015em;color:var(--ink2);max-width:400px}
 .card b{color:var(--ink)}
 .card .phone{--pw:clamp(220px,22vw,262px);margin-bottom:-120px;align-self:start;margin-top:10px}
 @media (max-width:760px){
@@ -158,21 +158,21 @@ button{font:inherit;color:inherit}
 .fields label>span{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:14px;padding:0 14px;min-height:54px;font-weight:600;color:var(--ink3);border:2px solid transparent;transition:border-color .2s}
 .fields label>span:focus-within{border-color:var(--green)}
 .fields input{flex:1;width:0;min-width:0;border:0;background:none;font:700 19px/1 var(--font);color:var(--ink);outline:none;font-variant-numeric:tabular-nums}
-.note{color:var(--ink3);font-size:13.5px;margin-top:14px}
+.note{color:var(--ink2);font-size:13.5px;margin-top:14px}
 .result{background:var(--bg);border-radius:24px;padding:clamp(24px,3vw,40px);text-align:center}
 .r-what{color:var(--ink2);font-weight:600;font-size:15px}
 .r-big{font:700 clamp(46px,5vw,72px)/1 var(--font-d);text-wrap:balance;letter-spacing:-.045em;margin-top:14px;font-variant-numeric:tabular-nums}
 .r-big.tick{animation:tick .45s var(--ease)}
 @keyframes tick{from{transform:translateY(8px);opacity:.3}}
 .r-of{color:var(--ink2);font-weight:600;margin-top:8px}
-.r-hint{color:var(--ink3);font-size:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--hair)}
+.r-hint{color:var(--ink2);font-size:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--hair)}
 @media (max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields label:first-child{grid-column:1/-1}}
 
 /* fascia scura: Mac + iPhone, poi la privacy */
 .dark{background:var(--dark);color:var(--dink);padding:clamp(80px,10vw,140px) 0;margin-top:clamp(40px,6vw,80px)}
 .dark .sub{color:var(--dink2)}
 .dark .sub b{color:var(--dink)}
-.dark .dim{color:#5B647B}
+.dark .dim{color:var(--dink2)}
 .duo{display:flex;align-items:flex-end;justify-content:center;gap:clamp(20px,4vw,56px);margin-bottom:clamp(56px,7vw,90px)}
 .duo-mac{max-width:680px;flex:1 1 680px}
 .duo-phone .phone{--pw:clamp(120px,15vw,200px);margin-bottom:1.2vw}
@@ -222,7 +222,7 @@ footer{padding:20px 0 0;overflow:hidden}
 .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .fnav a{background:var(--soft);border-radius:12px;padding:10px 16px;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--ink2)}
 .fnav a:hover{background:var(--soft-h);color:var(--ink)}
-.copy{text-align:center;color:var(--ink3);font-size:13px;margin-top:22px}
+.copy{text-align:center;color:var(--ink2);font-size:13px;margin-top:22px}
 .word{font:800 clamp(120px,26vw,380px)/.8 var(--font-d);letter-spacing:-.06em;text-align:center;margin-top:40px;margin-bottom:-.12em;
   background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 9%,transparent),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 
