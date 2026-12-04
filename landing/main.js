@@ -211,7 +211,7 @@
     const sides = [[".good", "r"], [".hl", "l"], [".calc-sec", "r"], [".dark", "l"], ["#privacy", "r"], [".inst-sec", "l"], [".faq-sec", "r"]]
       .map(([s, side]) => [$(s), side]).filter(([el]) => el);
     const end = $(".end");
-    const size = () => buddy.offsetWidth;
+    const size = () => buddy.offsetWidth, vw = () => document.documentElement.clientWidth;
     const target = () => {
       const s = size(), vw = document.documentElement.clientWidth, vh = innerHeight;
       // accanto al MacBook, in basso a sinistra, come se ci fosse seduta davanti
@@ -220,19 +220,28 @@
       // il lato della sezione che occupa il centro dello schermo
       let side = "r";
       for (const [el, sd] of sides) { const b = el.getBoundingClientRect(); if (b.top < vh * .55) side = sd; }
-      const m = vw < 600 ? 8 : 18;
-      const sx = side === "l" ? m : vw - s - m, sy = vh * (vw < 600 ? .62 : .56);
+      // più verso il centro: sul computer a circa un ottavo dal bordo, verso il contenuto, a metà altezza
+      const off = vw < 600 ? 8 : Math.max(18, vw * .13 - s / 2);
+      const sx = side === "l" ? off : vw - s - off, sy = vh * (vw < 600 ? .6 : .5) - s / 2;
       // passaggio graduale dalla hero al viaggio
       const t = Math.min(1, Math.max(0, (vh * .55 - r.bottom) / (vh * .35) + 1));
-      const k = 1 - Math.min(1, Math.max(0, (r.bottom - vh * .25) / (vh * .5)));
+      const k = 1 - Math.min(1, Math.max(0, (r.bottom - vh * .1) / (vh * .8)));
       return { x: hx + (sx - hx) * k, y: hy + (sy - hy) * k, side: k > .5 ? side : "l", t };
     };
     let x = 0, y = 0, first = true, lastSide = "";
-    const place = () => {
+    let last = 0;
+    const place = (now = performance.now()) => {
+      // tempo vero fra un fotogramma e l'altro: la stessa velocità su schermi a 60 e a 120 Hz
+      const dt = Math.min(64, last ? now - last : 16.7); last = now;
       const g = target();
       if (first || reduce) { x = g.x; y = g.y; first = false; }
-      else { x += (g.x - x) * .12; y += (g.y - y) * .12; }
-      const vx = g.x - x;
+      else {
+        // va piano: si avvicina con calma e non supera mai una certa velocità
+        const f = 1 - Math.pow(.955, dt / 16.7), sp = (vw() < 600 ? 260 : 380) * dt / 1000;
+        const step = (d, max) => Math.max(-max, Math.min(max, d * f));
+        x += step(g.x - x, sp); y += step(g.y - y, sp * 1.5);
+      }
+      const vx = (g.x - x) * .4;
       buddy.style.setProperty("--x", x.toFixed(1) + "px");
       buddy.style.setProperty("--y", y.toFixed(1) + "px");
       if (!reduce) buddy.style.setProperty("--lean", Math.max(-18, Math.min(18, vx * .08)).toFixed(1) + "deg");
@@ -241,7 +250,7 @@
     };
     // si muove solo quando serve: allo scorrimento, al ridimensionamento, finché non arriva
     let raf = 0;
-    const loop = () => { raf = place() ? requestAnimationFrame(loop) : 0; };
+    const loop = now => { raf = place(now) ? requestAnimationFrame(loop) : (last = 0); };
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
     addEventListener("scroll", kick, { passive: true });
     addEventListener("resize", () => { first = true; kick(); });
