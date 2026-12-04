@@ -71,6 +71,16 @@ presi da 21st, stile di Keepo:
 
 Tutto riscritto in HTML/CSS/JS senza librerie. Screenshot rigenerabili con `?demo&scene=<nome>` a 390×844, 2x, chiaro e scuro.
 
+## Stile (dicembre 2026): editoriale
+
+Scelto dall'utente dopo due giri giudicati "troppo AI". Hero da copertina di rivista: due righe enormi sfalsate,
+fascia navy sotto, iPhone 15 Pro inclinato a cavallo del confine, la mascotte che dice i prezzi in ore di lavoro.
+Indici di sezione numerati su una riga sottile, bottoni piatti, niente ombre nette. Riferimenti 21st:
+[Cover Bleed Hero](https://21st.dev/@kedhareswer/components/cover-bleed-hero),
+[Editorial Hero](https://21st.dev/@felipemenezes098/components/hero-05),
+[Editorial Image Hero](https://21st.dev/@felipemenezes098/components/hero-07),
+[Kurvo](https://21st.dev/community/templates/fitness-app-landing-page-template-for-vibe-coding-free-html-workout-app-site-with-plans-and-css-scroll-animations).
+
 ## Posizionamento (cosa ci distingue)
 
 Deciso con l'utente: unire due cose che le altre app di solito non hanno.

@@ -8,7 +8,7 @@
   const top = $(".top");
   const onTopScroll = () => top.classList.toggle("scrolled", scrollY > 8);
 
-  // hero: il telefono si raddrizza mentre scorri (--p da 0 a 1)
+  // hero: il telefono si raddrizza e sale mentre scorri (--p da 0 a 1)
   const stage = $("#heroStage");
   let ticking = false;
   const heroProgress = () => {
@@ -16,12 +16,27 @@
     onTopScroll();
     if (reduce || !stage) return;
     const r = stage.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, -r.top / (r.height * .6)));
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
     stage.style.setProperty("--p", p.toFixed(3));
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(heroProgress); } }, { passive: true });
   addEventListener("resize", heroProgress);
   heroProgress();
+
+  // hero: la mascotte dice quanto lavoro costano le cose (stessa formula del calcolatore)
+  const sayWhat = $("#sayWhat"), sayTime = $("#sayTime");
+  const says = [["Le cuffie da 279 €", "4 giorni di lavoro"], ["Uno spritz da 6,50 €", "44 minuti"], ["Spotify, 11,99 € al mese", "1 ora e 22 minuti"],
+    ["La pizza con gli amici, 25 €", "2 ore e 50 minuti"], ["Le sneakers da 129 €", "1,8 giorni di lavoro"], ["Lo smartphone da 979 €", "14 giorni di lavoro"]];
+  if (sayWhat && !reduce) {
+    let s = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      s = (s + 1) % says.length;
+      [sayWhat.textContent, sayTime.textContent] = says[s];
+      const line = sayWhat.parentElement;
+      line.classList.remove("swap"); void line.offsetWidth; line.classList.add("swap");
+    }, 3200);
+  }
 
   // storia: il passo al centro dello schermo cambia la schermata del telefono fisso
   const steps = $$(".step"), pics = $$("#storyPhone .shots picture");
