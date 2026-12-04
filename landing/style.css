@@ -79,33 +79,48 @@ p{margin:0;text-wrap:pretty}
 @keyframes rise{from{transform:translateY(.35em);opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -20% 0)}}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
 
-.band{--p:0;background:var(--navy);color:#fff;margin-top:70px}
+.band{--p:0;background:var(--navy);color:#fff;margin-top:120px}
 @media (prefers-color-scheme:dark){.band{background:#13204A}}
 .band-in{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:56px;align-items:center;min-height:330px}
-.band-phone{align-self:start;margin:-290px 0 -150px;display:flex;justify-content:center;
-  transform:translateY(calc(var(--p) * -46px)) rotate(calc(-7deg + var(--p) * 5deg))}
-.band-phone .phone{--pw:clamp(250px,24vw,300px)}
-.band-copy{padding:40px 0}
+.band-mascot{align-self:start;margin:-300px 0 -30px;display:flex;justify-content:center;
+  transform:translateY(calc(var(--p) * 30px)) rotate(calc(-8deg + var(--p) * 16deg))}
+.band-mascot .mascot{width:clamp(220px,25vw,330px);color:#000}
+.band-mascot .mascot .m-shadow{opacity:.22}
+.band-mascot .mascot .m-coin{stroke:#F4F6FA;stroke-width:2}
+.band-mascot .bubble{right:auto;left:78%;top:4%;border-radius:14px 14px 14px 4px}
+.band-copy{padding:44px 0}
 .band-t{font:800 clamp(38px,5.6vw,76px)/.95 var(--font);letter-spacing:-.045em;transform:translateY(calc(var(--p) * 18px))}
 .band-t em{font-style:normal;color:#9BE3C6}
-.say{display:flex;align-items:center;gap:16px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22)}
-.say .mascot{width:58px;flex:none;color:#fff}
-.say .mascot .m-coin{stroke:#F4F6FA;stroke-width:2.5}
-.say-line{display:grid;gap:4px;font-size:16px;color:rgba(255,255,255,.75);min-height:3.2em}
-.say-line b{font:800 clamp(24px,2.6vw,32px)/1.05 var(--font);letter-spacing:-.03em;color:#fff}
+/* il fumetto della mascotte: un prezzo, quanto lavoro vale */
+.say{position:relative;display:inline-block;margin-top:30px;background:#fff;color:#111C38;border-radius:24px 24px 24px 6px;padding:16px 22px 18px;min-width:min(340px,100%)}
+.say::before{content:"";position:absolute;left:-10px;bottom:0;width:20px;height:20px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.say-line{display:grid;gap:4px;font-size:15.5px;color:#4E5975}
+.say-line b{font:800 clamp(24px,2.6vw,32px)/1.05 var(--font);letter-spacing:-.03em;color:#111C38}
 .say-line.swap>*{animation:swap .45s var(--ease)}
 @keyframes swap{from{opacity:0;transform:translateY(10px)}}
-.say .bubble{right:auto;left:calc(100% + 8px);top:auto;bottom:calc(100% + 8px);border-radius:14px 14px 14px 4px;color:var(--ink)}
+
+/* la mascotte che ti accompagna mentre scorri */
+.buddy{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;width:78px;
+  transform:translateY(160%) scale(.5);opacity:0;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s;pointer-events:none}
+.buddy.show{transform:none;opacity:1;pointer-events:auto}
+.buddy .mascot svg{transform:rotate(var(--lean,0deg));transition:transform .35s var(--ease)}
+.buddy .bubble{right:calc(100% + 6px);left:auto;top:auto;bottom:38%;border-radius:16px 16px 4px 16px;max-width:min(250px,calc(100vw - 120px))}
+@media (prefers-color-scheme:dark){.buddy .mascot .m-coin{stroke:#F4F6FA;stroke-width:2.5}}
+@media (max-width:600px){.buddy{width:62px}}
+/* narici che guardano il puntatore */
+.m-nos{translate:var(--lx,0) var(--ly,0);transition:translate .25s var(--ease)}
 
 @media (max-width:900px){
   .hero-top{grid-template-columns:1fr;padding-bottom:28px}
   .kicker span:last-child{display:none}
   .hero-side{grid-column:1;margin-top:26px}
-  .band{margin-top:40px}
+  .band{margin-top:150px}
   .band-in{grid-template-columns:1fr;gap:0;min-height:0}
-  .band-copy{order:-1;padding:40px 0 34px}
-  .band-phone{margin:0 0 -70px;transform:rotate(calc(-4deg + var(--p) * 4deg))}
-  .band-phone .phone{--pw:min(270px,70vw)}
+  .band-copy{padding:8px 0 44px}
+  .band-mascot{margin:-120px 0 0;transform:rotate(calc(-4deg + var(--p) * 4deg))}
+  .band-mascot .mascot{width:min(190px,50vw)}
+  .band-mascot .bubble{left:auto;right:0;top:100%}
+  .hero{margin-bottom:0}
 }
 
 /* telefono: iPhone 15 Pro. Titanio, bordo nero, Dynamic Island, tasti laterali.

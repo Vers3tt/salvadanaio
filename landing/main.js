@@ -40,9 +40,13 @@
 
   // storia: il passo al centro dello schermo cambia la schermata del telefono fisso
   const steps = $$(".step"), pics = $$("#storyPhone .shots picture");
+  const stepLines = ["Ogni spesa la trasformo in ore di lavoro.", "Tengo il conto di quello che vuoi comprare.",
+    "Ogni mattina ricontrollo il prezzo. Ti avviso io.", "Questa sono io, nell'app!", "Tutti i conti in un numero solo.",
+    "Marco ti deve una pizza. Me lo ricordo io.", "Ristoranti all'80%. Andiamoci piano."];
   const setStep = i => {
     steps.forEach((s, k) => s.classList.toggle("on", k === i));
     pics.forEach((p, k) => p.classList.toggle("on", k === i));
+    window.keepoSays?.(stepLines[i]);
     // carica in anticipo la schermata successiva
     const next = pics[i + 1]?.querySelector("img");
     if (next) next.loading = "eager";
@@ -98,6 +102,8 @@
       const hourly = monthly / (hours * 52 / 12);
       const out = price && hourly ? fmt(Math.round(price / hourly * 60)) : "…";
       if (out !== last) { cTime.textContent = out; last = out; if (!reduce) { cTime.classList.remove("tick"); void cTime.offsetWidth; cTime.classList.add("tick"); } }
+      if (cTime.dataset.ready && out !== "…") window.keepoSays?.(`${out} di lavoro. Ne vale la pena?`, 900);
+      cTime.dataset.ready = 1;
       cP.textContent = price ? eur(price) : "…";
       cRate.textContent = hourly ? eur(hourly) : "…";
       cHint.textContent = hourly ? `Un caffè da 1,20 € sono ${Math.max(1, Math.round(1.2 / hourly * 60))} minuti.` : "Scrivi quanto guadagni al mese.";
@@ -142,7 +148,7 @@
     "Mancano 2.221 € per la fotocamera. Ce la fai!"
   ];
   let li = 0, hideT;
-  $$("[data-mascot]").forEach(m => m.addEventListener("click", () => {
+  $$("[data-mascot]:not([data-buddy])").forEach(m => m.addEventListener("click", () => {
     m.classList.remove("jump"); void m.offsetWidth; m.classList.add("jump");
     const b = $(".bubble", m);
     if (!b) return;
@@ -151,4 +157,68 @@
     clearTimeout(hideT);
     hideT = setTimeout(() => b.classList.remove("show"), 3800);
   }));
+
+  // la mascotte che ti accompagna: compare quando la hero esce, si inclina mentre scorri,
+  // in ogni sezione salta e dice una frase
+  const buddy = $("#buddy");
+  if (buddy) {
+    const bm = $(".mascot", buddy), bb = $(".bubble", buddy);
+    let inHero = true, inEnd = false, sayT, last = "", pending = "";
+    const jump = () => { if (reduce) return; bm.classList.remove("jump"); void bm.offsetWidth; bm.classList.add("jump"); };
+    window.keepoSays = (text, delay = 0) => {
+      if (!text || text === last) return;
+      clearTimeout(sayT);
+      sayT = setTimeout(() => {
+        if (!buddy.classList.contains("show")) { pending = text; return; }
+        pending = ""; last = text; bb.textContent = text; bb.classList.add("show"); jump();
+        sayT = setTimeout(() => bb.classList.remove("show"), 3600);
+      }, delay);
+    };
+    const toggle = () => {
+      const on = !inHero && !inEnd;
+      const was = buddy.classList.contains("show");
+      buddy.classList.toggle("show", on);
+      if (on && !was) setTimeout(() => pending ? window.keepoSays(pending) : jump(), 450);
+      if (!on) bb.classList.remove("show");
+    };
+    new IntersectionObserver(([e]) => { inHero = e.isIntersecting; toggle(); }, { rootMargin: "-90px 0px 0px 0px" }).observe($(".hero"));
+    new IntersectionObserver(([e]) => { inEnd = e.isIntersecting; toggle(); }).observe($(".end"));
+    const secLines = { quanto: "Prova: scrivi quanto guadagni, il conto lo faccio io.",
+      installa: "Aggiungimi alla schermata Home: dieci secondi.", privacy: "Quello che scrivi resta tra noi.", domande: "Chiedi pure." };
+    const so2 = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && secLines[e.target.id]) setTimeout(() => window.keepoSays(secLines[e.target.id]), 300);
+    }), { rootMargin: "-35% 0px -55% 0px" });
+    Object.keys(secLines).forEach(id => { const s = document.getElementById(id); if (s) so2.observe(s); });
+    const quips = ["Ehi! Sono Keepo.", "Scorri, scorri: ti seguo.", "Il prossimo acquisto, al momento giusto.", "Ci pensi ancora un giorno?"];
+    let q = 0;
+    bm.addEventListener("click", () => { last = ""; window.keepoSays(quips[q++ % quips.length]); });
+    if (!reduce) {
+      // si inclina nella direzione in cui scorri
+      let ly = scrollY, leanT;
+      addEventListener("scroll", () => {
+        const d = scrollY - ly; ly = scrollY;
+        buddy.style.setProperty("--lean", Math.max(-14, Math.min(14, d * .5)).toFixed(1) + "deg");
+        clearTimeout(leanT); leanT = setTimeout(() => buddy.style.setProperty("--lean", "0deg"), 140);
+      }, { passive: true });
+    }
+  }
+
+  // le narici guardano il puntatore
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    let raf = 0, px = 0, py = 0;
+    addEventListener("pointermove", e => {
+      px = e.clientX; py = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        $$(".mascot svg").forEach(s => {
+          const r = s.getBoundingClientRect();
+          if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+          const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height * .45), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300) * 2.6;
+          s.style.setProperty("--lx", (dx / d * k).toFixed(2) + "px");
+          s.style.setProperty("--ly", (dy / d * k).toFixed(2) + "px");
+        });
+      });
+    }, { passive: true });
+  }
 })();
