@@ -8,7 +8,7 @@
   const top = $(".top");
   const onTopScroll = () => top.classList.toggle("scrolled", scrollY > 8);
 
-  // hero: il telefono si raddrizza e sale mentre scorri (--p da 0 a 1)
+  // hero: il telefono si raddrizza mentre scorri (--p da 0 a 1)
   const stage = $("#heroStage");
   let ticking = false;
   const heroProgress = () => {
@@ -16,25 +16,18 @@
     onTopScroll();
     if (reduce || !stage) return;
     const r = stage.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .75) - .35));
+    const p = Math.min(1, Math.max(0, -r.top / (r.height * .6)));
     stage.style.setProperty("--p", p.toFixed(3));
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(heroProgress); } }, { passive: true });
   addEventListener("resize", heroProgress);
   heroProgress();
 
-  // entrate allo scroll
-  const rv = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".rv").forEach(el => rv.observe(el));
-
   // storia: il passo al centro dello schermo cambia la schermata del telefono fisso
-  const steps = $$(".step"), pics = $$("#storyPhone .shots picture"), dots = $$(".dots span");
+  const steps = $$(".step"), pics = $$("#storyPhone .shots picture");
   const setStep = i => {
     steps.forEach((s, k) => s.classList.toggle("on", k === i));
     pics.forEach((p, k) => p.classList.toggle("on", k === i));
-    dots.forEach((d, k) => d.classList.toggle("on", k === i));
     // carica in anticipo la schermata successiva
     const next = pics[i + 1]?.querySelector("img");
     if (next) next.loading = "eager";
@@ -67,7 +60,8 @@
   }));
 
   // calcolatore: stessa formula dell'app (workTime e wageSheet in app.js)
-  const cPrice = $("#cPrice"), cMonth = $("#cMonth"), cHours = $("#cHours"), cTime = $("#cTime"), cHint = $("#cHint");
+  const cPrice = $("#cPrice"), cMonth = $("#cMonth"), cHours = $("#cHours"), cTime = $("#cTime"), cHint = $("#cHint"),
+    cItem = $("#cItem"), cP = $("#cP"), cRate = $("#cRate");
   if (cPrice) {
     // "1.450" e "1450" = mille e quattrocentocinquanta; "129,99" e "129.99" = centoventinove e novantanove
     const num = v => {
@@ -89,18 +83,40 @@
       const hourly = monthly / (hours * 52 / 12);
       const out = price && hourly ? fmt(Math.round(price / hourly * 60)) : "…";
       if (out !== last) { cTime.textContent = out; last = out; if (!reduce) { cTime.classList.remove("tick"); void cTime.offsetWidth; cTime.classList.add("tick"); } }
-      cHint.textContent = hourly ? `Circa ${eur(hourly)} netti all'ora. Un caffè da 1,20 € sono ${Math.max(1, Math.round(1.2 / hourly * 60))} minuti di lavoro.` : "Scrivi quanto guadagni al mese.";
+      cP.textContent = price ? eur(price) : "…";
+      cRate.textContent = hourly ? eur(hourly) : "…";
+      cHint.textContent = hourly ? `Un caffè da 1,20 € sono ${Math.max(1, Math.round(1.2 / hourly * 60))} minuti.` : "Scrivi quanto guadagni al mese.";
     };
     [cPrice, cMonth, cHours].forEach(i => i.addEventListener("input", () => {
-      if (i === cPrice) $$(".presets button").forEach(b => b.setAttribute("aria-pressed", "false"));
+      if (i === cPrice) { $$(".presets button").forEach(b => b.setAttribute("aria-pressed", "false")); cItem.textContent = "Quello che vuoi"; }
       calc();
     }));
     $$(".presets button").forEach(b => b.addEventListener("click", () => {
       $$(".presets button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
-      cPrice.value = b.dataset.price; calc();
+      cPrice.value = b.dataset.price; cItem.textContent = b.textContent; calc();
     }));
     calc();
   }
+
+  // installazione: schede iPhone / Android / Computer, parte da quella del dispositivo
+  const tabs = $$('[role="tab"]');
+  const pick = t => tabs.forEach(o => {
+    const on = o === t;
+    o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1;
+    $("#" + o.getAttribute("aria-controls")).hidden = !on;
+  });
+  tabs.forEach((t, k) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const n = tabs[(k + d + tabs.length) % tabs.length]; pick(n); n.focus();
+    });
+  });
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) pick($("#t-and"));
+  else if (!/iPhone|iPad|iPod/i.test(ua) && !(navigator.maxTouchPoints > 1 && /Mac/.test(ua))) pick($("#t-pc"));
 
   // mascotte: salta quando la tocchi, quella in alto dice anche una frase
   const lines = [
