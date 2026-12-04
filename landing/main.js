@@ -102,7 +102,7 @@
       const hourly = monthly / (hours * 52 / 12);
       const out = price && hourly ? fmt(Math.round(price / hourly * 60)) : "…";
       if (out !== last) { cTime.textContent = out; last = out; if (!reduce) { cTime.classList.remove("tick"); void cTime.offsetWidth; cTime.classList.add("tick"); } }
-      if (cTime.dataset.ready && out !== "…") window.keepoSays?.(`${out} di lavoro. Ne vale la pena?`, 900);
+      if (cTime.dataset.ready && out !== "…") { window.keepoSays?.(`${out} di lavoro. Ne vale la pena?`, 900); window.keepoCoins?.(cTime, 8); }
       cTime.dataset.ready = 1;
       cP.textContent = price ? eur(price) : "…";
       cRate.textContent = hourly ? eur(hourly) : "…";
@@ -150,6 +150,7 @@
   let li = 0, hideT;
   $$("[data-mascot]:not([data-buddy])").forEach(m => m.addEventListener("click", () => {
     m.classList.remove("jump"); void m.offsetWidth; m.classList.add("jump");
+    window.keepoCoins?.(m, 14);
     const b = $(".bubble", m);
     if (!b) return;
     b.textContent = lines[li++ % lines.length];
@@ -191,7 +192,7 @@
     Object.keys(secLines).forEach(id => { const s = document.getElementById(id); if (s) so2.observe(s); });
     const quips = ["Ehi! Sono Keepo.", "Scorri, scorri: ti seguo.", "Il prossimo acquisto, al momento giusto.", "Ci pensi ancora un giorno?"];
     let q = 0;
-    bm.addEventListener("click", () => { last = ""; window.keepoSays(quips[q++ % quips.length]); });
+    bm.addEventListener("click", () => { last = ""; window.keepoSays(quips[q++ % quips.length]); window.keepoCoins?.(bm, 10); });
     if (!reduce) {
       // si inclina nella direzione in cui scorri
       let ly = scrollY, leanT;
@@ -221,4 +222,109 @@
       });
     }, { passive: true });
   }
+
+  // ---------- sfondo: una griglia di puntini che respira e si scansa al passaggio ----------
+  // (struttura da Animated Fractal Dot Grid e Kinetic Grid su 21st, rifatta senza librerie)
+  const bg = document.createElement("canvas");
+  bg.className = "bg-dots"; bg.setAttribute("aria-hidden", "true");
+  document.body.prepend(bg);
+  const bx = bg.getContext("2d");
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  let W = 0, H = 0, dpr = 1, mx = -999, my = -999, ripples = [], bgRaf = 0, lastMove = 0;
+  const GAP = innerWidth < 600 ? 24 : 30;
+  const sizeBg = () => {
+    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    bg.width = W * dpr; bg.height = H * dpr; bx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const drawBg = t => {
+    bx.clearRect(0, 0, W, H);
+    const dk = dark.matches, base = dk ? "244,246,250" : "17,28,56", hot = dk ? "92,203,163" : "24,121,92";
+    const off = (scrollY * .25) % GAP;
+    for (let y = -off; y < H + GAP; y += GAP) {
+      for (let x = GAP / 2; x < W; x += GAP) {
+        const wave = Math.sin(x * .012 + y * .008 + t * .0009) * .5 + .5;
+        let r = .8 + wave * .7, a = .07 + wave * .07, dx = 0, dy = 0, heat = 0;
+        const ddx = x - mx, ddy = y - my, d = Math.hypot(ddx, ddy);
+        if (d < 150) { const f = 1 - d / 150; r += f * 2.2; a += f * .4; heat = f; dx = ddx / (d || 1) * f * 9; dy = ddy / (d || 1) * f * 9; }
+        for (const rp of ripples) {
+          const rd = Math.hypot(x - rp.x, y - rp.y), ring = Math.abs(rd - rp.r);
+          if (ring < 26) { const f = (1 - ring / 26) * rp.life; r += f * 2; a += f * .45; heat = Math.max(heat, f); }
+        }
+        bx.fillStyle = heat > .15 ? `rgba(${hot},${Math.min(.9, a)})` : `rgba(${base},${a})`;
+        bx.beginPath(); bx.arc(x + dx, y + dy, r, 0, 6.283); bx.fill();
+      }
+    }
+  };
+  const loopBg = t => {
+    ripples = ripples.filter(r => (r.r += 6, r.life -= .012) > 0);
+    drawBg(t);
+    bgRaf = document.hidden ? 0 : requestAnimationFrame(loopBg);
+  };
+  sizeBg();
+  addEventListener("resize", () => { sizeBg(); if (reduce) drawBg(0); });
+  if (reduce) { drawBg(0); dark.addEventListener("change", () => drawBg(0)); }
+  else {
+    bgRaf = requestAnimationFrame(loopBg);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !bgRaf) bgRaf = requestAnimationFrame(loopBg); });
+    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    document.addEventListener("pointerleave", () => { mx = my = -999; });
+    addEventListener("pointerdown", e => { if (ripples.length < 4) ripples.push({ x: e.clientX, y: e.clientY, r: 0, life: 1 }); }, { passive: true });
+  }
+
+  // ---------- monetine: la mascotte le lancia quando la tocchi o quando fai un conto ----------
+  // (struttura da Confetti di motion.dev su 21st: esplosione con gravità, qui fatta di monete Keepo)
+  const fx = document.createElement("canvas");
+  fx.className = "fx-coins"; fx.setAttribute("aria-hidden", "true");
+  document.body.appendChild(fx);
+  const cx = fx.getContext("2d");
+  let coins = [], fxRaf = 0;
+  const sizeFx = () => { fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  sizeFx(); addEventListener("resize", sizeFx);
+  const coin = (c, s) => {
+    cx.save(); cx.translate(c.x, c.y); cx.rotate(c.a); cx.scale(Math.abs(Math.cos(c.spin)) * .85 + .15, 1);
+    cx.globalAlpha = Math.min(1, c.life * 2);
+    cx.fillStyle = c.g ? "#18795C" : "#162448"; cx.beginPath(); cx.arc(0, 0, s, 0, 6.283); cx.fill();
+    cx.strokeStyle = c.g ? "#5CCBA3" : "#46609C"; cx.lineWidth = s * .18; cx.beginPath(); cx.arc(0, 0, s * .78, 0, 6.283); cx.stroke();
+    cx.fillStyle = "#fff"; cx.beginPath(); cx.ellipse(-s * .22, 0, s * .1, s * .17, 0, 0, 6.283); cx.ellipse(s * .22, 0, s * .1, s * .17, 0, 0, 6.283); cx.fill();
+    cx.restore();
+  };
+  const loopFx = () => {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    coins = coins.filter(c => {
+      c.vy += .32; c.vx *= .99; c.x += c.vx; c.y += c.vy; c.a += c.va; c.spin += .18; c.life -= .011;
+      coin(c, c.s); return c.life > 0 && c.y < innerHeight + 40;
+    });
+    fxRaf = coins.length ? requestAnimationFrame(loopFx) : 0;
+  };
+  window.keepoCoins = (el, n = 12) => {
+    if (reduce || !el) return;
+    const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const ox = r.left + r.width / 2, oy = r.top + r.height * .4;
+    for (let k = 0; k < n && coins.length < 60; k++) {
+      const ang = -Math.PI / 2 + (Math.random() - .5) * 2.2, sp = 6 + Math.random() * 7;
+      coins.push({ x: ox, y: oy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, a: Math.random() * 6, va: (Math.random() - .5) * .3, spin: Math.random() * 6, s: 7 + Math.random() * 6, g: Math.random() < .4, life: 1.2 });
+    }
+    if (!fxRaf) fxRaf = requestAnimationFrame(loopFx);
+  };
+
+  // ---------- la mascotte in ogni sezione: sbuca da dietro il riquadro quando ci arrivi ----------
+  const svgSrc = $(".mascot svg")?.outerHTML || "";
+  const peekLines = { quanto: "Fammi vedere!", installa: "Dieci secondi e ci sono.", privacy: "Shh, resta tra noi.", domande: "Chiedimi pure." };
+  [["#quanto .receipt", "quanto"], ["#installa .panel:not([hidden])", "installa"], ["#privacy .safe", "privacy"], ["#domande .qas", "domande"], [".list", "resto"]].forEach(([sel, id]) => {
+    const box = $(sel); if (!box || !svgSrc) return;
+    let host = id === "installa" ? box.parentElement : box;
+    if (id === "quanto") { // lo scontrino ha il bordo seghettato con una maschera: la mascotte sta in un involucro
+      host = document.createElement("div"); host.className = "receipt-wrap";
+      box.before(host); host.appendChild(box);
+    }
+    host.classList.add("peek-host");
+    const pk = document.createElement("span");
+    pk.className = "peek mascot"; pk.setAttribute("aria-hidden", "true"); pk.innerHTML = svgSrc;
+    if (peekLines[id]) pk.dataset.say = peekLines[id];
+    host.prepend(pk);
+    new IntersectionObserver(([e]) => {
+      pk.classList.toggle("up", e.isIntersecting);
+      if (e.isIntersecting && !reduce) setTimeout(() => window.keepoCoins?.(pk, 5), 500);
+    }, { rootMargin: "-25% 0px -25% 0px" }).observe(host);
+  });
 })();
