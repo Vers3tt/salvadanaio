@@ -216,7 +216,7 @@
       const s = size(), vw = document.documentElement.clientWidth, vh = innerHeight;
       // accanto al MacBook, in basso a sinistra, come se ci fosse seduta davanti
       const r = mac.getBoundingClientRect();
-      const hx = Math.max(4, r.left - s * .5), hy = r.bottom - s * 1.08;
+      const hx = Math.max(4, r.left - s * .5), hy = r.bottom - s * (vw < 600 ? 1.3 : 1.08);
       // il lato della sezione che occupa il centro dello schermo
       let side = "r";
       for (const [el, sd] of sides) { const b = el.getBoundingClientRect(); if (b.top < vh * .55) side = sd; }

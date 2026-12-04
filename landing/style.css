@@ -254,28 +254,12 @@ footer{padding:20px 0 0;overflow:hidden}
   .js .rv{opacity:1;transform:none}
 }
 
-/* telefono: iPhone Pro. Titanio, bordo nero, Dynamic Island, tasti laterali.
-   Gli screenshot sono 393x852 punti come lo schermo vero, con barra di stato e barra home. */
-.phone{--w:var(--pw,300px);--iw:calc(var(--w) * .904);--ti1:#8E9197;--ti2:#E4E5E8;--ti3:#5F6268;
-  position:relative;width:var(--w);aspect-ratio:1/2.0558;border-radius:calc(var(--w) * .168);padding:calc(var(--w) * .014);
-  background:linear-gradient(135deg,var(--ti3) 0%,var(--ti2) 14%,var(--ti1) 30%,#B9BBC0 52%,var(--ti3) 70%,var(--ti2) 88%,var(--ti1) 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 0 calc(var(--w) * .008) rgba(0,0,0,.55),
-    0 calc(var(--w) * .05) calc(var(--w) * .12) rgba(17,28,56,.30),0 calc(var(--w) * .012) calc(var(--w) * .03) rgba(17,28,56,.22)}
-@media (prefers-color-scheme:dark){.phone{--ti1:#6E7178;--ti2:#B8BAC0;--ti3:#45484E;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 0 calc(var(--w) * .008) rgba(0,0,0,.6),0 calc(var(--w) * .05) calc(var(--w) * .14) rgba(0,0,0,.6)}}
-/* tasti: azione e volume a sinistra, accensione a destra */
-.phone::before,.phone::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--w) * .011);z-index:-1}
-.phone::before{left:calc(var(--w) * -.009);border-radius:3px 0 0 3px;
-  background:linear-gradient(transparent 0 18.5%,var(--ti1) 18.5% 22.5%,transparent 22.5% 27%,var(--ti1) 27% 34%,transparent 34% 36.5%,var(--ti1) 36.5% 43.5%,transparent 43.5%)}
-.phone::after{right:calc(var(--w) * -.009);border-radius:0 3px 3px 0;
-  background:linear-gradient(transparent 0 29%,var(--ti1) 29% 40%,transparent 40%)}
-.screen{position:relative;height:100%;border:calc(var(--w) * .034) solid #050608;border-radius:calc(var(--w) * .154);overflow:hidden;background:#F3F5F9;
-  box-shadow:0 0 0 1px rgba(0,0,0,.6)}
-@media (prefers-color-scheme:dark){.screen{background:#080D1A}}
-/* riflesso del vetro */
-.screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,transparent 42%)}
-.island{position:absolute;left:50%;top:calc(var(--iw) * .028);width:31%;height:calc(var(--iw) * .092);transform:translateX(-50%);background:#000;border-radius:99px;z-index:3}
+/* telefono: cornice iPhone 18 Pro argento (getscreeny.app, gratis anche per uso commerciale, senza attribuzione).
+   Lo schermo della cornice è 1206x2622 px come gli screenshot del simulatore. */
+.phone{--w:var(--pw,300px);position:relative;width:var(--w);aspect-ratio:1350/2760;filter:drop-shadow(0 calc(var(--w) * .08) calc(var(--w) * .1) rgba(14,22,48,.22))}
+.phone::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url(img/frame-iphone.png) center/100% 100% no-repeat}
+.screen{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;border-radius:13.7%/6.3%;overflow:hidden;background:#000}
+.island{display:none}
 .screen picture,.screen>img{position:absolute;inset:0}
 .screen img{width:100%;height:100%;object-fit:cover;object-position:top}
 
@@ -303,3 +287,12 @@ footer{padding:20px 0 0;overflow:hidden}
 .splash-m .m-shadow{animation:splashShadow .9s cubic-bezier(.34,1.4,.64,1) infinite alternate}
 @keyframes splashHop{from{transform:translateY(0)}to{transform:translateY(-16px)}}
 @keyframes splashShadow{to{transform:scaleX(.7);opacity:.06}}
+
+/* MacBook Pro 14" argento, di tre quarti (plinthmockups.com, gratis anche per uso commerciale): immagini con sfondo trasparente */
+.mac-photo{container-type:normal;max-width:820px}
+.mac-photo .mac-shots{position:relative;inset:auto;aspect-ratio:1600/1067}
+.mac-photo .mac-shots picture{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease)}
+.mac-photo .mac-shots picture.on{opacity:1}
+.mac-photo .mac-shots img{width:100%;height:100%;object-fit:contain}
+.hero .mac-photo{margin:-6% -4% -4% 0;width:108%}
+.duo-mac.mac-photo{max-width:760px}
