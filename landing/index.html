@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Keepo · Sai quanto ti costa, compri quando conviene</title>
-<meta name="description" content="Keepo trasforma ogni spesa e ogni obiettivo in ore del tuo lavoro e ti dice quando conviene comprare quello che vuoi. In italiano, anche offline, senza collegare la banca.">
-<meta name="theme-color" content="#F3F5F9" media="(prefers-color-scheme: light)">
+<meta name="description" content="Keepo trasforma ogni spesa e ogni obiettivo in ore del tuo lavoro e ti dice quando conviene comprare quello che vuoi. Su iPhone, Android e Mac, in italiano, senza collegare la banca.">
+<meta name="theme-color" content="#F2F3F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080D1A" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../icons/icon-192.png">
@@ -13,8 +13,10 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Keepo · Sai quanto ti costa, compri quando conviene">
-<meta property="og:description" content="Ogni spesa in ore di lavoro, obiettivi di risparmio e il prezzo giusto per comprare. In italiano, anche offline.">
+<meta property="og:description" content="Ogni spesa in ore di lavoro, obiettivi di risparmio e il prezzo giusto per comprare. Su iPhone, Android e Mac.">
 <meta property="og:image" content="https://vers3tt.github.io/salvadanaio/icons/icon-512.png">
+<link rel="preload" as="image" href="img/mac-light-home.jpg" media="(prefers-color-scheme: light)">
+<link rel="preload" as="image" href="img/mac-dark-home.jpg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -24,107 +26,145 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Keepo, inizio pagina"><svg viewBox="-8 -8 116 116" aria-hidden="true"><rect class="logo-tile" x="-8" y="-8" width="116" height="116" rx="27"/><circle cx="60" cy="40" r="30" fill="#162448" opacity=".35"/><circle cx="55" cy="45" r="30" fill="#162448" opacity=".6"/><circle class="m-coin" cx="47" cy="53" r="30" fill="#162448"/><circle cx="47" cy="53" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="47" cy="53" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M28.40 38.00A22.20 22.20 0 0 1 39.50 32.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="47" cy="54.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="41.00" cy="54.80" rx="3.60" ry="6.60"/><ellipse cx="53.00" cy="54.80" rx="3.60" ry="6.60"/></g></svg><span>Keepo</span></a>
-    <nav aria-label="Sezioni">
-      <a href="#quanto">Quanto costa</a>
-      <a href="#funzioni">Funzioni</a>
-      <a href="#installa">Installa</a>
-      <a href="#domande">Domande</a>
-    </nav>
-    <a class="btn btn-primary" href="../">Apri l'app</a>
+    <a class="pill pill-dark small" href="../">Apri l'app</a>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-t">
-    <div class="wrap hero-top">
-      <h1 id="hero-t"><span class="l1">Sai quanto</span> <span class="l2">ti costa.</span></h1>
-      <div class="hero-side">
-        <p class="lead">Ogni spesa e ogni obiettivo diventano <b>ore del tuo lavoro</b>. Poi Keepo tiene d'occhio il prezzo di quello che vuoi e ti avvisa quando conviene.</p>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1 id="hero-t">Keepo</h1>
+        <p class="tagline">Sai quanto ti costa, <span>compri quando conviene.</span></p>
+        <p class="lead">Ogni spesa e ogni obiettivo diventano ore del tuo lavoro. <br>Poi Keepo ti dice quando conviene comprare.</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="../">Crea il tuo account <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="more" href="#quanto">Fai il conto</a>
+          <a class="pill pill-dark" href="../">Crea il tuo account <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="pill pill-soft" href="#quanto">Fai il conto</a>
         </div>
+        <p class="fine">Su iPhone, Android e Mac. Si apre dal browser.</p>
       </div>
-    </div>
-    <div class="band" id="heroStage">
-      <div class="wrap band-in">
-        <div class="band-mascot"><button class="mascot hero-mascot" type="button" aria-label="Keepo, la mascotte: toccala" data-mascot><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg><span class="bubble" role="status" aria-live="polite"></span></button></div>
-        <div class="band-copy">
-          <p class="band-t">Compri quando <em>conviene.</em></p>
-          <p class="say"><span class="say-line"><span id="sayWhat">Le cuffie da 279 €</span><b id="sayTime">4 giorni di lavoro</b></span></p>
+      <div class="hero-device">
+        <div class="mac "><div class="mac-lid"><div class="mac-screen"><div class="mac-cam" aria-hidden="true"></div><div class="mac-shots"><picture class="on"><source srcset="img/mac-dark-home.jpg" media="(prefers-color-scheme: dark)"><img src="img/mac-light-home.jpg" width="1600" height="1000" alt="Keepo sul Mac: la Home con il saldo, il grafico, i soldi da ricevere e i box deposito" decoding="async"></picture><picture><source srcset="img/mac-dark-movimenti.jpg" media="(prefers-color-scheme: dark)"><img src="img/mac-light-movimenti.jpg" width="1600" height="1000" alt="Keepo sul Mac: l'elenco dei movimenti" decoding="async"></picture><picture><source srcset="img/mac-dark-obiettivi.jpg" media="(prefers-color-scheme: dark)"><img src="img/mac-light-obiettivi.jpg" width="1600" height="1000" alt="Keepo sul Mac: gli obiettivi con i giorni di lavoro" decoding="async"></picture></div></div></div><div class="mac-base" aria-hidden="true"><i></i></div></div>
+        <div class="seg" role="tablist" aria-label="Schermata del Mac">
+          <button type="button" role="tab" aria-selected="true" data-shot="0">Home</button>
+          <button type="button" role="tab" aria-selected="false" data-shot="1" tabindex="-1">Movimenti</button>
+          <button type="button" role="tab" aria-selected="false" data-shot="2" tabindex="-1">Obiettivi</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="quanto" aria-labelledby="c-t">
-    <div class="wrap calc">
-      <div>
-        <h2 id="c-t" class="h2">Quanto ti costa, davvero?</h2>
-        <p class="sub">Scegli qualcosa che vorresti comprare e scrivi quanto guadagni. È lo stesso conto che Keepo fa su ogni spesa e ogni obiettivo.</p>
-        <div class="presets" role="group" aria-label="Esempi">
-          <button type="button" data-price="129">Sneakers</button>
-          <button type="button" data-price="279" aria-pressed="true">Cuffie</button>
-          <button type="button" data-price="350">Weekend a Barcellona</button>
-          <button type="button" data-price="979">Smartphone</button>
-        </div>
-        <div class="fields">
-          <label>Prezzo<span><input id="cPrice" inputmode="decimal" value="279" autocomplete="off"> €</span></label>
-          <label>Netto al mese<span><input id="cMonth" inputmode="decimal" value="1.450" autocomplete="off"> €</span></label>
-          <label>Ore a settimana<span><input id="cHours" inputmode="decimal" value="38" autocomplete="off"> h</span></label>
-        </div>
-        <p class="note">Il calcolo resta in questa pagina: non salviamo niente.</p>
-      </div>
-      <div class="receipt" aria-live="polite" aria-atomic="true">
-        <div class="shop">Keepo</div>
-        <div class="meta">Scontrino del tempo</div>
-        <hr>
-        <div class="row"><span id="cItem">Cuffie</span><span id="cP">279,00 €</span></div>
-        <div class="row"><span>Paga oraria</span><span id="cRate">8,81 €</span></div>
-        <hr>
-        <div class="tot">Ti costa</div>
-        <div class="big" id="cTime">4 giorni</div>
-        <div class="of">di lavoro</div>
-        <hr>
-        <p id="cHint">Un caffè da 1,20 € sono 8 minuti.</p>
-        <div class="bye">Ci pensi ancora un giorno?</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="funzioni" aria-labelledby="f-t" style="padding-top:20px">
+  <section class="good" aria-labelledby="g-t">
     <div class="wrap">
-        <h2 id="f-t" class="h2">Dalla voglia di comprarlo al momento giusto per farlo.</h2>
-      <div class="story">
-        <ol class="steps"><li class="step on" data-i="0"><h3>Ogni spesa in ore di lavoro</h3><p>Scrivi una volta quanto guadagni. Da lì ogni spesa ti dice quanto lavoro ti è costata: quella spesa da 16,68 € al supermercato è un'ora e 35 minuti.</p><p class="also">Si segna in tre tocchi, o fotografando lo scontrino. La foto resta sul telefono.</p><figure><div class="phone"><div class="screen"><div class="sbar" aria-hidden="true"></div><div class="shots"><picture class="on"><source srcset="img/dark-scontrino.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-scontrino.jpg" width="640" height="1391" alt="Nuova spesa da 16,68 euro: circa un'ora e 35 minuti di lavoro, con lo scontrino letto" loading="lazy" decoding="async"></picture></div></div></div></figure></li><li class="step" data-i="1"><h3>Metti da parte per quello che vuoi</h3><p>Sneakers, cuffie, la fotocamera. Per ognuno vedi quanto manca e quanti giorni di lavoro vale. A volte basta quel numero per cambiare idea.</p><p class="also">Tutto il saldo conta per ogni obiettivo. Quando lo compri tocchi “L'ho comprato”.</p><figure><div class="phone"><div class="screen"><div class="sbar" aria-hidden="true"></div><div class="shots"><picture class="on"><source srcset="img/dark-obiettivi.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-obiettivi.jpg" width="640" height="1391" alt="Obiettivi: sneakers raggiunte, cuffie wireless e fotocamera, ognuno con i giorni di lavoro" loading="lazy" decoding="async"></picture></div></div></div></figure></li><li class="step" data-i="2"><h3>Lo compri quando costa meno</h3><p>Incolli il link del prodotto e Keepo legge nome, prezzo e foto. Ogni mattina ricontrolla il prezzo e ti dice quando è il più basso visto finora.</p><p class="also">Amazon e molti altri negozi. Il grafico parte dal giorno in cui l'hai aggiunto.</p><figure><div class="phone"><div class="screen"><div class="sbar" aria-hidden="true"></div><div class="shots"><picture class="on"><source srcset="img/dark-prezzo.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-prezzo.jpg" width="640" height="1391" alt="Grafico del prezzo delle cuffie su amazon.it, al minimo visto: 249 euro" loading="lazy" decoding="async"></picture></div></div></div></figure></li><li class="step" data-i="3"><h3>Una moneta che ti avvisa</h3><p>Prezzo in calo, obiettivo raggiunto, budget quasi finito, soldi in arrivo: la mascotte in alto te lo dice appena la tocchi.</p><p class="also">Salta quando entrano soldi, si schiaccia quando escono.</p><figure><div class="phone"><div class="screen"><div class="sbar" aria-hidden="true"></div><div class="shots"><picture class="on"><source srcset="img/dark-keepo.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-keepo.jpg" width="640" height="1391" alt="La mascotte di Keepo dice che il prezzo delle cuffie è sceso di 30 euro" loading="lazy" decoding="async"></picture></div></div></div></figure></li><li class="step" data-i="4"><h3>E sai sempre quanto hai</h3><p>Il saldo di tutti i conti in un numero solo, con il grafico di come è cambiato. La linea tratteggiata ti dice dove sarai fra 30 giorni.</p><p class="also">Nella previsione ci sono già affitto, abbonamenti e soldi in arrivo.</p><figure><div class="phone"><div class="screen"><div class="sbar" aria-hidden="true"></div><div class="shots"><picture class="on"><source srcset="img/dark-home.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-home.jpg" width="640" height="1391" alt="Home di Keepo con il saldo, il grafico e la previsione a 30 giorni" loading="lazy" decoding="async"></picture></div></div></div></figure></li><li class="step" data-i="5"><h3>Soldi in arrivo e soldi messi via</h3><p>La giacca venduta su Vinted, la pizza che Marco ti deve: li segni e non contano nel saldo finché non arrivano.</p><p class="also">I box deposito tengono da parte Emergenze o Vacanze, fuori dai soldi liberi.</p><figure><div class="phone"><div class="screen"><div class="sbar" aria-hidden="true"></div><div class="shots"><picture class="on"><source srcset="img/dark-daricevere.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-daricevere.jpg" width="640" height="1391" alt="Soldi da ricevere da Marco e da Vinted, e due box deposito: Emergenze e Vacanze" loading="lazy" decoding="async"></picture></div></div></div></figure></li><li class="step" data-i="6"><h3>Dove vanno i soldi</h3><p>Le spese del mese divise per categoria. Metti un budget a Ristoranti o Shopping e Keepo ti avvisa all'80% e quando sfori.</p><p class="also">Le ricariche tra un conto e l'altro non finiscono nei grafici.</p><figure><div class="phone"><div class="screen"><div class="sbar" aria-hidden="true"></div><div class="shots"><picture class="on"><source srcset="img/dark-spese.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-spese.jpg" width="640" height="1391" alt="Dove vanno i soldi: ciambella per categoria e budget di Ristoranti e Shopping" loading="lazy" decoding="async"></picture></div></div></div></figure></li></ol>
-        <div class="stick" aria-hidden="true"><div class="phone" id="storyPhone"><div class="screen"><div class="sbar" aria-hidden="true"></div><div class="shots"><picture class="on"><source srcset="img/dark-scontrino.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-scontrino.jpg" width="640" height="1391" alt="Nuova spesa da 16,68 euro: circa un'ora e 35 minuti di lavoro, con lo scontrino letto" fetchpriority="low" decoding="async"></picture><picture><source srcset="img/dark-obiettivi.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-obiettivi.jpg" width="640" height="1391" alt="Obiettivi: sneakers raggiunte, cuffie wireless e fotocamera, ognuno con i giorni di lavoro" fetchpriority="low" decoding="async"></picture><picture><source srcset="img/dark-prezzo.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-prezzo.jpg" width="640" height="1391" alt="Grafico del prezzo delle cuffie su amazon.it, al minimo visto: 249 euro" loading="lazy" decoding="async"></picture><picture><source srcset="img/dark-keepo.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-keepo.jpg" width="640" height="1391" alt="La mascotte di Keepo dice che il prezzo delle cuffie è sceso di 30 euro" loading="lazy" decoding="async"></picture><picture><source srcset="img/dark-home.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-home.jpg" width="640" height="1391" alt="Home di Keepo con il saldo, il grafico e la previsione a 30 giorni" loading="lazy" decoding="async"></picture><picture><source srcset="img/dark-daricevere.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-daricevere.jpg" width="640" height="1391" alt="Soldi da ricevere da Marco e da Vinted, e due box deposito: Emergenze e Vacanze" loading="lazy" decoding="async"></picture><picture><source srcset="img/dark-spese.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-spese.jpg" width="640" height="1391" alt="Dove vanno i soldi: ciambella per categoria e budget di Ristoranti e Shopping" loading="lazy" decoding="async"></picture></div></div></div></div>
+      <h2 id="g-t" class="h2 center">Buono a sapersi.</h2>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v4.6l3.2 1.9-1 1.7L11 12.7V7h2Z"/></svg><p><b>Ore di lavoro.</b> Ogni spesa ti dice quanto lavoro ti è costata.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1-1h7.6a2 2 0 0 1 1.4.6l8 8a2 2 0 0 1 0 2.8l-6.6 6.6a2 2 0 0 1-2.8 0l-8-8A2 2 0 0 1 3 11.6V4Zm5 1.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><p><b>Il prezzo giusto.</b> Ogni mattina ricontrolla il prezzo di quello che vuoi.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v2h20V7L12 2Zm-7 9v7h3v-7H5Zm5.5 0v7h3v-7h-3Zm5.5 0v7h3v-7h-3ZM2 20v2h20v-2H2Z"/><path d="M3 3 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><b>Niente banca.</b> Non si collega al conto e non chiede la carta.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1h-2V5H5v9h8v2H1v-1h2V5Z"/><path d="M16 8h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Zm0 2v10h5V10h-5Z"/></svg><p><b>iPhone, Android, Mac.</b> Un account, gli stessi dati su ogni schermo.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hl" id="funzioni" aria-labelledby="h-t">
+    <div class="wrap"><h2 id="h-t" class="h2">Le cose che fa.</h2></div>
+    <div class="track" id="track" tabindex="0" aria-label="Funzioni di Keepo, scorri di lato">
+      <article class="card" data-i="0"><p><b>Ogni spesa in ore di lavoro.</b> Scrivi una volta quanto guadagni. Da lì quella spesa da 16,68 € al supermercato è un'ora e 35 minuti. Si segna in tre tocchi, o con la foto dello scontrino.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-scontrino.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-scontrino.jpg" width="640" height="1391" alt="Nuova spesa da 16,68 euro: circa un'ora e 35 minuti di lavoro, con lo scontrino letto" loading="lazy" decoding="async"></picture></div></div></article>
+      <article class="card" data-i="1"><p><b>Metti da parte per quello che vuoi.</b> Sneakers, cuffie, la fotocamera. Per ognuno vedi quanto manca e quanti giorni di lavoro vale. A volte basta quel numero per cambiare idea.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-obiettivi.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-obiettivi.jpg" width="640" height="1391" alt="Obiettivi: sneakers raggiunte, cuffie wireless e fotocamera, ognuno con i giorni di lavoro" loading="lazy" decoding="async"></picture></div></div></article>
+      <article class="card" data-i="2"><p><b>Lo compri quando costa meno.</b> Incolli il link e Keepo legge nome, prezzo e foto. Ogni mattina ricontrolla e ti dice quando è il più basso visto finora.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-prezzo.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-prezzo.jpg" width="640" height="1391" alt="Grafico del prezzo delle cuffie su amazon.it, al minimo visto: 249 euro" loading="lazy" decoding="async"></picture></div></div></article>
+      <article class="card" data-i="3"><p><b>Una moneta che ti avvisa.</b> Prezzo in calo, obiettivo raggiunto, budget quasi finito: la mascotte in alto te lo dice appena la tocchi.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-keepo.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-keepo.jpg" width="640" height="1391" alt="La mascotte di Keepo dice che il prezzo delle cuffie è sceso di 30 euro" loading="lazy" decoding="async"></picture></div></div></article>
+      <article class="card" data-i="4"><p><b>Sai sempre quanto hai.</b> Tutti i conti in un numero solo. La linea tratteggiata ti dice dove sarai fra 30 giorni, con affitto e abbonamenti già dentro.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-home.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-home.jpg" width="640" height="1391" alt="Home di Keepo con il saldo, il grafico e la previsione a 30 giorni" loading="lazy" decoding="async"></picture></div></div></article>
+      <article class="card" data-i="5"><p><b>Soldi in arrivo, soldi messi via.</b> La giacca venduta su Vinted, la pizza che Marco ti deve. E i box per Emergenze e Vacanze, fuori dai soldi liberi.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-daricevere.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-daricevere.jpg" width="640" height="1391" alt="Soldi da ricevere da Marco e da Vinted, e due box deposito: Emergenze e Vacanze" loading="lazy" decoding="async"></picture></div></div></article>
+      <article class="card" data-i="6"><p><b>Dove vanno i soldi.</b> Le spese del mese per categoria. Metti un budget a Ristoranti e Keepo ti avvisa all'80% e quando sfori.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-spese.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-spese.jpg" width="640" height="1391" alt="Dove vanno i soldi: ciambella per categoria e budget di Ristoranti e Shopping" loading="lazy" decoding="async"></picture></div></div></article>
+    </div>
+    <div class="wrap ctrl">
+      <div class="dots" role="tablist" aria-label="Scegli la funzione">
+        <button type="button" role="tab" aria-selected="true" aria-label="Ogni spesa in ore di lavoro." data-go="0"><i></i></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Metti da parte per quello che vuoi." data-go="1"><i></i></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Lo compri quando costa meno." data-go="2"><i></i></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Una moneta che ti avvisa." data-go="3"><i></i></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Sai sempre quanto hai." data-go="4"><i></i></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Soldi in arrivo, soldi messi via." data-go="5"><i></i></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Dove vanno i soldi." data-go="6"><i></i></button>
+      </div>
+      <button class="pause" type="button" id="pause" aria-label="Ferma lo scorrimento automatico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+    </div>
+  </section>
+
+  <section class="calc-sec" id="quanto" aria-labelledby="c-t">
+    <div class="wrap">
+      <div class="calc">
+        <div>
+          <h2 id="c-t" class="h2">Quanto ti costa, <span class="dim">davvero?</span></h2>
+          <p class="sub">Scegli qualcosa che vorresti comprare e scrivi quanto guadagni. È lo stesso conto che Keepo fa su ogni spesa.</p>
+          <div class="presets" role="group" aria-label="Esempi">
+            <button type="button" data-price="129">Sneakers</button>
+            <button type="button" data-price="279" aria-pressed="true">Cuffie</button>
+            <button type="button" data-price="350">Weekend a Barcellona</button>
+            <button type="button" data-price="979">Smartphone</button>
+          </div>
+          <div class="fields">
+            <label>Prezzo<span><input id="cPrice" inputmode="decimal" value="279" autocomplete="off"> €</span></label>
+            <label>Netto al mese<span><input id="cMonth" inputmode="decimal" value="1.450" autocomplete="off"> €</span></label>
+            <label>Ore a settimana<span><input id="cHours" inputmode="decimal" value="38" autocomplete="off"> h</span></label>
+          </div>
+          <p class="note">Il calcolo resta in questa pagina: non salviamo niente.</p>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <p class="r-what"><span id="cItem">Cuffie</span> · <span id="cP">279,00 €</span></p>
+          <p class="r-big" id="cTime">4 giorni</p>
+          <p class="r-of">di lavoro, a <span id="cRate">8,81 €</span> l'ora</p>
+          <p class="r-hint" id="cHint">Un caffè da 1,20 € sono 8 minuti.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" style="padding-top:20px" aria-labelledby="m-t">
+  <section class="dark" aria-labelledby="d-t">
     <div class="wrap">
-        <h2 id="m-t" class="h2">E poi c'è il resto.</h2>
-      <dl class="list"><div><dt>Tutti i tuoi conti</dt><dd>Corrente, Hype, Revolut, contanti: ogni movimento ha il suo conto e vedi quanto c'è su ognuno.</dd></div><div><dt>Conti con interessi</dt><dd>Scrivi il tasso, tipo Trade Republic: Keepo calcola quanto rende al mese, già tolto il 26% di tasse.</dd></div><div><dt>Siri, widget, Apple Pay</dt><dd>Con i Comandi Rapidi segni una spesa a voce, dal Centro di Controllo o da sola quando paghi.</dd></div><div><dt>Movimenti ricorrenti</dt><dd>Affitto, palestra, Spotify: li imposti una volta e Keepo li segna al giorno giusto.</dd></div><div><dt>Anche offline</dt><dd>Segni le spese senza rete. Si sincronizzano appena torni online, su telefono e computer.</dd></div><div><dt>Ricerca</dt><dd>Per nota, negozio, categoria o conto. Maiuscole e accenti non contano.</dd></div></dl>
+      <div class="duo">
+        <div class="mac duo-mac"><div class="mac-lid"><div class="mac-screen"><div class="mac-cam" aria-hidden="true"></div><div class="mac-shots"><picture class="on"><img src="img/mac-dark-home.jpg" width="1600" height="1000" alt="Keepo sul Mac in modo scuro: la Home con il saldo" loading="lazy" decoding="async"></picture></div></div></div><div class="mac-base" aria-hidden="true"><i></i></div></div>
+        <div class="duo-phone"><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><img src="img/dark-home.jpg" width="640" height="1391" alt="La stessa Home di Keepo sull'iPhone, in modo scuro" loading="lazy" decoding="async"></div></div></div>
+      </div>
+      <h2 id="d-t" class="big-t center">Sul Mac e sull'iPhone.<br>Lo stesso Keepo.</h2>
+      <p class="sub center narrow">Segni un caffè dal telefono e la sera lo ritrovi sul Mac, con lo schermo grande per i grafici e la tastiera per fare in fretta. <b>Un account, nessun cavo, niente da configurare.</b></p>
+      <ul class="facts on-dark">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 3h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v12h16V5H4Zm2 8.5h3V15H6v-1.5Zm4.5 0h3V15h-3v-1.5Zm4.5 0h3V15h-3v-1.5ZM8 20.5h8V22H8v-1.5Z"/></svg><p><b>Nel Dock del Mac.</b> Da Safari: File, Aggiungi al Dock. Si apre come le altre app.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm5 3v6h2v-2h2.2l1.3 2h2.3l-1.6-2.4A2.8 2.8 0 0 0 13.4 9H9Zm2 2h2.4a.8.8 0 0 1 0 1.6H11V11Z"/></svg><p><b>Tasti rapidi.</b> U per un'uscita, E per un'entrata. Senza toccare il mouse.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v18h-2V3Zm-4 5h2v8H7V8Zm8-2h2v12h-2V6ZM3 10h2v4H3v-4Zm16-1h2v6h-2V9Z"/></svg><p><b>Siri e Comandi Rapidi.</b> Segni una spesa a voce, dalla barra dei menu o da sola quando paghi.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 0 1 7.4 5H17v2h6V5h-2v2.3A10 10 0 0 0 2 12h2a8 8 0 0 1 8-8Zm8 8a8 8 0 0 1-15.4 3H7v-2H1v6h2v-2.3A10 10 0 0 0 22 12h-2Z"/></svg><p><b>Sempre allineato.</b> Quello che segni sul telefono è già sul Mac. Anche offline.</p></li>
+      </ul>
+
+      <div class="priv" id="privacy">
+        <h2 class="big-t">I tuoi soldi, <span class="dim">affari tuoi.</span><br><span class="dim">Keepo sa solo quello che scrivi.</span><br>Nient'altro.</h2>
+        <ul class="pcards">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2H2V6Zm0 4h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8Zm3 5v2h5v-2H5Z"/><path d="M3 3 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><b>Niente banca, niente carta.</b><span>I movimenti li scrivi tu.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg><b>Ogni account vede solo i suoi dati.</b><span>Lo impongono le regole del database.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20l-2.3-1.5L14.3 22 12 20.5 9.7 22l-2.4-1.5L5 22V2Zm3 5v2h8V7H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z"/></svg><b>Lo scontrino resta sul telefono.</b><span>La foto viene letta sul tuo dispositivo.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-8 10c0-.7.1-1.4.3-2h3.9a17 17 0 0 0 0 4H4.3c-.2-.6-.3-1.3-.3-2Zm6.2 2a15 15 0 0 1 0-4h3.6a15 15 0 0 1 0 4h-3.6Zm5.6 0a17 17 0 0 0 0-4h3.9a8 8 0 0 1 0 4h-3.9Zm3-6h-3.3a13 13 0 0 0-1.6-3.6A8 8 0 0 1 18.8 8ZM12 4.2c.8 1 1.4 2.3 1.8 3.8h-3.6c.4-1.5 1-2.8 1.8-3.8Zm-2.9.2A13 13 0 0 0 7.5 8H5.2a8 8 0 0 1 3.9-3.6ZM5.2 16h2.3c.4 1.4 1 2.6 1.6 3.6A8 8 0 0 1 5.2 16Zm6.8 3.8c-.8-1-1.4-2.3-1.8-3.8h3.6c-.4 1.5-1 2.8-1.8 3.8Zm2.9-.2c.7-1 1.2-2.2 1.6-3.6h2.3a8 8 0 0 1-3.9 3.6Z"/></svg><b>Server in Europa.</b><span>Su Supabase, in Irlanda, sotto il GDPR.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 3.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M3 3 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><b>Niente pubblicità.</b><span>Nessun tracciamento, nessuna profilazione.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10a2 2 0 0 1 2 2v3h-2V5H7v14h8v-3h2v3a2 2 0 0 1-2 2H5V3Zm11.6 5.6L20 12l-3.4 3.4-1.4-1.4 1-1H10v-2h6.2l-1-1 1.4-1.4Z"/></svg><b>Te ne vai quando vuoi.</b><span>Backup completo o account eliminato, da Altro.</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="sec install" id="installa" aria-labelledby="i-t">
+  <section class="inst-sec" id="installa" aria-labelledby="i-t">
     <div class="wrap inst">
       <div>
-        <h2 id="i-t" class="h2">Sul telefono in dieci secondi.</h2>
-        <p class="sub">Keepo si aggiunge dal browser. Poi si apre dalla schermata Home, a schermo intero, come le altre app.</p>
-        <div class="tabs" role="tablist" aria-label="Dispositivo">
-          <button type="button" role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true"><svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z"/></svg>iPhone</button>
-          <button type="button" role="tab" id="t-and" aria-controls="p-and" aria-selected="false" tabindex="-1"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.6c-.25.26-.4.66-.4 1.18v16.44c0 .52.15.92.4 1.18l9.2-9.4-9.2-9.4zM14.5 13.1l2.9 2.96-10.9 6.2c-.5.28-.97.3-1.3.1l9.3-9.26zm0-2.2L5.2 1.64c.33-.2.8-.18 1.3.1l10.9 6.2-2.9 2.96zm3.9.24l2.4 1.36c.73.42.73 1.1 0 1.52l-2.4 1.36-3.08-3.12 3.08-3.12z"/></svg>Android</button>
-          <button type="button" role="tab" id="t-pc" aria-controls="p-pc" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="fill:none"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Computer</button>
+        <h2 id="i-t" class="h2">Pronto in dieci secondi.</h2>
+        <p class="sub">Keepo si aggiunge dal browser e poi si apre dalla schermata Home o dal Dock, a schermo intero, come le altre app.</p>
+        <div class="seg seg-left" role="tablist" aria-label="Dispositivo">
+          <button type="button" role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true">iPhone</button>
+          <button type="button" role="tab" id="t-and" aria-controls="p-and" aria-selected="false" tabindex="-1">Android</button>
+          <button type="button" role="tab" id="t-pc" aria-controls="p-pc" aria-selected="false" tabindex="-1">Mac e PC</button>
         </div>
-        <div class="stores">App Store e Google Play: non ancora.</div>
+        <p class="fine">App Store e Google Play: non ancora.</p>
       </div>
       <div>
         <div class="panel" role="tabpanel" id="p-ios" aria-labelledby="t-ios"><ol>
           <li><span>Apri <a href="../">Keepo</a> in Safari<small>Deve essere Safari, non un'altra app.</small></span></li>
-          <li><span>Tocca <span class="kbd">Condividi</span><small>Il quadrato con la freccia, in basso.</small></span></li>
+          <li><span>Tocca <span class="kbd">Condividi</span><small>Il quadrato con la freccia.</small></span></li>
           <li><span>Scegli <span class="kbd">Aggiungi alla schermata Home</span><small>Se non lo vedi, scorri la lista.</small></span></li></ol></div>
         <div class="panel" role="tabpanel" id="p-and" aria-labelledby="t-and" hidden><ol>
           <li><span>Apri <a href="../">Keepo</a> in Chrome</span></li>
@@ -138,54 +178,47 @@
     </div>
   </section>
 
-  <section class="sec" id="privacy" aria-labelledby="p-t">
-    <div class="wrap">
-      <div class="safe">
-        <div>
-        <h2 id="p-t" class="h2">I tuoi soldi restano affari tuoi.</h2>
-          <p class="sub">Keepo sa solo quello che scrivi tu. E quello che scrivi lo vedi solo tu.</p>
-        </div>
-        <ol><li><div><b>Niente banca, niente carta</b><span>Keepo non si collega al tuo conto e non chiede i dati della carta. I movimenti li scrivi tu.</span></div></li><li><div><b>Ogni account vede solo i suoi dati</b><span>Lo impongono le regole del database, non una promessa.</span></div></li><li><div><b>Lo scontrino resta sul telefono</b><span>La foto viene letta sul tuo dispositivo e non viene inviata a nessuno.</span></div></li><li><div><b>Server in Europa</b><span>I dati sono su Supabase, in Irlanda, sotto il GDPR.</span></div></li><li><div><b>Niente pubblicità</b><span>Nessun tracciamento e nessuna profilazione. I tuoi dati non li vendiamo né li cediamo.</span></div></li><li><div><b>Te ne vai quando vuoi</b><span>Da Altro scarichi un backup completo o elimini l'account con tutti i dati.</span></div></li></ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="domande" aria-labelledby="q-t" style="padding-top:20px">
+  <section class="faq-sec" id="domande" aria-labelledby="q-t">
     <div class="wrap faq">
-      <div class="head">
-        <h2 id="q-t" class="h2">Domande.</h2>
-        <p class="sub">Il resto è nella <a href="../guida/">guida di Keepo</a>, passo per passo.</p>
+      <h2 id="q-t" class="h2">Domande.</h2>
+      <div class="qas">
+        <details class="qa" open><summary>Come calcola le ore di lavoro?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Scrivi quanto guadagni netto al mese e quante ore lavori a settimana, oppure direttamente quanto prendi all'ora. Keepo fa il conto e mostra il tempo su ogni spesa e ogni obiettivo. Il dato serve solo per il calcolo e, se non ti interessa, lo nascondi.</p></div></details>
+        <details class="qa"><summary>Serve un account?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>È consigliato: con email e password i dati restano sincronizzati tra telefono e computer e non li perdi se cambi dispositivo. Puoi anche usare Keepo senza account, ma allora i dati restano solo su quel dispositivo.</p></div></details>
+        <details class="qa"><summary>I miei soldi sono al sicuro?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Keepo non tocca i tuoi soldi: non si collega alla banca e non chiede la carta. Segna solo quello che inserisci tu, e ogni account vede solo i propri dati.</p></div></details>
+        <details class="qa"><summary>Come funziona il saldo degli obiettivi?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Tutto il saldo conta per ogni obiettivo: se hai 300 € e un obiettivo da 279 €, è raggiunto. Quando premi “L'ho comprato” Keepo segna l'uscita e gli altri obiettivi si aggiornano.</p></div></details>
+        <details class="qa"><summary>Che differenza c'è tra “Metti da parte” e i box deposito?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>“Metti da parte” tiene dei soldi solo per un obiettivo. I box deposito servono per i soldi da non toccare senza un obiettivo preciso, come Emergenze o Vacanze: restano nel saldo, ma non contano tra quelli liberi.</p></div></details>
+        <details class="qa"><summary>Funziona senza internet?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Sì. Puoi segnare spese anche offline: si inviano appena torni online. La rete serve per sincronizzare, leggere i prezzi dai link e la prima lettura di uno scontrino.</p></div></details>
+        <details class="qa"><summary>Arriverà su App Store e Google Play?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Per ora no: Keepo si installa dal browser in pochi secondi e si apre a schermo intero, come un'app normale.</p></div></details>
       </div>
-      <div class="qas"><details class="qa" open><summary>Come calcola le ore di lavoro?<span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Scrivi quanto guadagni netto al mese e quante ore lavori a settimana, oppure direttamente quanto prendi all'ora. Keepo fa il conto e mostra il tempo su ogni spesa e ogni obiettivo. Il dato serve solo per il calcolo e, se non ti interessa, lo nascondi.</p></div></details><details class="qa"><summary>Serve un account?<span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>È consigliato: con email e password i dati restano sincronizzati tra telefono e computer e non li perdi se cambi dispositivo. Puoi anche usare Keepo senza account, ma allora i dati restano solo su quel dispositivo.</p></div></details><details class="qa"><summary>I miei soldi sono al sicuro?<span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Keepo non tocca i tuoi soldi: non si collega alla banca e non chiede la carta. Segna solo quello che inserisci tu, e ogni account vede solo i propri dati.</p></div></details><details class="qa"><summary>Come funziona il saldo degli obiettivi?<span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Tutto il saldo conta per ogni obiettivo: se hai 300 € e un obiettivo da 279 €, è raggiunto. Quando premi “L'ho comprato” Keepo segna l'uscita e gli altri obiettivi si aggiornano.</p></div></details><details class="qa"><summary>Che differenza c'è tra “Metti da parte” e i box deposito?<span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>“Metti da parte” tiene dei soldi solo per un obiettivo. I box deposito servono per i soldi da non toccare senza un obiettivo preciso, come Emergenze o Vacanze: restano nel saldo, ma non contano tra quelli liberi.</p></div></details><details class="qa"><summary>Funziona senza internet?<span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Sì. Puoi segnare spese anche offline: si inviano appena torni online. La rete serve per sincronizzare, leggere i prezzi dai link e la prima lettura di uno scontrino.</p></div></details><details class="qa"><summary>Arriverà su App Store e Google Play?<span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Per ora no: Keepo si installa dal browser in pochi secondi e si apre a schermo intero, come un'app normale.</p></div></details></div>
+      <p class="sub">Il resto è nella <a href="../guida/">guida di Keepo</a>, passo per passo.</p>
     </div>
   </section>
 
   <section class="end" aria-labelledby="e-t">
-    <div class="wrap">
-      <button class="mascot" type="button" aria-label="Keepo, la mascotte: toccala per farla saltare" data-mascot><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg></button>
-      <div>
-        <h2 id="e-t">Il prossimo acquisto, fallo al momento giusto.</h2>
-        <div class="ctas">
-          <a class="btn btn-primary" href="../">Crea il tuo account <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="../guida/">Leggi la guida</a>
-        </div>
+    <div class="wrap center">
+      <button class="mascot" type="button" aria-label="Keepo, la mascotte: toccala per farla saltare" data-mascot><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg><span class="bubble" role="status" aria-live="polite"></span></button>
+      <h2 id="e-t" class="h2">Il prossimo acquisto,<br><span class="dim">fallo al momento giusto.</span></h2>
+      <div class="ctas center">
+        <a class="pill pill-dark" href="../">Crea il tuo account <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="pill pill-soft" href="../guida/">Leggi la guida</a>
       </div>
+      <p class="fine">iPhone, Android e Mac.</p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <a class="brand" href="./"><svg viewBox="-8 -8 116 116" aria-hidden="true"><rect class="logo-tile" x="-8" y="-8" width="116" height="116" rx="27"/><circle cx="60" cy="40" r="30" fill="#162448" opacity=".35"/><circle cx="55" cy="45" r="30" fill="#162448" opacity=".6"/><circle class="m-coin" cx="47" cy="53" r="30" fill="#162448"/><circle cx="47" cy="53" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="47" cy="53" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M28.40 38.00A22.20 22.20 0 0 1 39.50 32.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="47" cy="54.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="41.00" cy="54.80" rx="3.60" ry="6.60"/><ellipse cx="53.00" cy="54.80" rx="3.60" ry="6.60"/></g></svg><span>Keepo</span></a>
-    <nav aria-label="Link utili">
+  <div class="wrap">
+    <nav class="fnav" aria-label="Link utili">
       <a href="../">Apri l'app</a>
       <a href="../guida/">Guida</a>
       <a href="../privacy.html">Privacy</a>
       <a href="../termini.html">Termini</a>
     </nav>
+    <p class="copy">© 2026 Keepo.</p>
   </div>
+  <div class="word" aria-hidden="true">Keepo</div>
 </footer>
-<div class="buddy" id="buddy"><button class="mascot" type="button" aria-label="Keepo, la mascotte: toccala" data-mascot data-buddy><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg><span class="bubble" aria-hidden="true"></span></button></div>
 <script src="main.js" defer></script>
 </body>
 </html>
