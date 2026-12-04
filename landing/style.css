@@ -86,16 +86,35 @@ p{margin:0;text-wrap:pretty}
 }
 @media (max-width:420px){.sticker{padding:10px 12px}.sticker.price b{font-size:22px}.sticker.time b{font-size:20px}.hero-mascot{width:64px;right:6px}}
 
-/* telefono */
-.phone{position:relative;width:var(--pw,300px);aspect-ratio:390/888;border-radius:calc(var(--pw,300px)*.15);background:#0B1226;padding:calc(var(--pw,300px)*.03);border:var(--b) solid var(--line);box-shadow:8px 8px 0 var(--shadow)}
-.screen{position:relative;height:100%;border-radius:calc(var(--pw,300px)*.12);overflow:hidden;background:#F3F5F9;display:flex;flex-direction:column}
+/* telefono: iPhone 15 Pro. Titanio, bordo nero, Dynamic Island, tasti laterali.
+   Gli screenshot sono 393x852 punti come lo schermo vero, con barra di stato e barra home. */
+.phone{--w:var(--pw,300px);--iw:calc(var(--w) * .904);--ti1:#8E9197;--ti2:#E4E5E8;--ti3:#5F6268;
+  position:relative;width:var(--w);aspect-ratio:1/2.0558;border-radius:calc(var(--w) * .168);padding:calc(var(--w) * .014);
+  background:linear-gradient(135deg,var(--ti3) 0%,var(--ti2) 14%,var(--ti1) 30%,#B9BBC0 52%,var(--ti3) 70%,var(--ti2) 88%,var(--ti1) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 0 calc(var(--w) * .008) rgba(0,0,0,.55),
+    0 calc(var(--w) * .05) calc(var(--w) * .12) rgba(17,28,56,.30),0 calc(var(--w) * .012) calc(var(--w) * .03) rgba(17,28,56,.22)}
+@media (prefers-color-scheme:dark){.phone{--ti1:#6E7178;--ti2:#B8BAC0;--ti3:#45484E;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 0 calc(var(--w) * .008) rgba(0,0,0,.6),0 calc(var(--w) * .05) calc(var(--w) * .14) rgba(0,0,0,.6)}}
+/* tasti: azione e volume a sinistra, accensione a destra */
+.phone::before,.phone::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--w) * .011);z-index:-1}
+.phone::before{left:calc(var(--w) * -.009);border-radius:3px 0 0 3px;
+  background:linear-gradient(transparent 0 18.5%,var(--ti1) 18.5% 22.5%,transparent 22.5% 27%,var(--ti1) 27% 34%,transparent 34% 36.5%,var(--ti1) 36.5% 43.5%,transparent 43.5%)}
+.phone::after{right:calc(var(--w) * -.009);border-radius:0 3px 3px 0;
+  background:linear-gradient(transparent 0 29%,var(--ti1) 29% 40%,transparent 40%)}
+.screen{position:relative;height:100%;border:calc(var(--w) * .034) solid #050608;border-radius:calc(var(--w) * .154);overflow:hidden;background:#F3F5F9;
+  box-shadow:0 0 0 1px rgba(0,0,0,.6)}
 @media (prefers-color-scheme:dark){.screen{background:#080D1A}}
-.sbar{flex:none;height:calc(var(--pw,300px)*.12);display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 12%;font:600 calc(var(--pw,300px)*.045)/1 var(--font);color:#111C38;position:relative}
-@media (prefers-color-scheme:dark){.sbar{color:#EDF1FA}}
-.sbar::after{content:"";position:absolute;left:50%;top:22%;width:31%;height:54%;transform:translateX(-50%);background:#000;border-radius:99px}
-.sbar i{display:flex;gap:calc(var(--pw,300px)*.014);align-items:center}
-.sbar svg{height:calc(var(--pw,300px)*.036);width:auto;fill:currentColor}
-.shots{position:relative;flex:1;min-height:0}
+/* riflesso del vetro */
+.screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,transparent 42%)}
+.sbar{position:absolute;inset:0 0 auto;z-index:2;height:calc(var(--iw) * .15);display:grid;grid-template-columns:1fr 34% 1fr;align-items:center;
+  font:600 calc(var(--iw) * .043)/1 var(--font);letter-spacing:-.01em;color:#111C38}
+@media (prefers-color-scheme:dark){.sbar{color:#F4F6FA}}
+.sbar>span{justify-self:center;padding-left:calc(var(--iw) * .03)}
+.sbar i{grid-column:3;justify-self:center;display:flex;gap:calc(var(--iw) * .014);align-items:center;padding-right:calc(var(--iw) * .02)}
+.sbar svg{height:calc(var(--iw) * .03);width:auto;fill:currentColor}
+.sbar::after{content:"";position:absolute;left:50%;top:calc(var(--iw) * .028);width:32%;height:calc(var(--iw) * .094);transform:translateX(-50%);background:#000;border-radius:99px}
+.shots{position:absolute;inset:0}
 .shots picture,.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .shots picture{opacity:0;transition:opacity .35s var(--ease)}
 .shots picture.on{opacity:1}
@@ -160,7 +179,7 @@ section{scroll-margin-top:76px}
 .step figure{display:none;margin:0}
 .stick{position:sticky;top:calc(50vh - 320px);height:640px;display:flex;justify-content:center;align-items:center}
 .stick .phone{--pw:286px}
-@media (max-height:780px) and (min-width:901px){.stick{top:80px;height:calc(100vh - 96px)}.stick .phone{--pw:calc((100vh - 140px) * .44)}}
+@media (max-height:780px) and (min-width:901px){.stick{top:80px;height:calc(100vh - 96px)}.stick .phone{--pw:calc((100vh - 140px) * .46)}}
 @media (max-width:900px){
   .story{grid-template-columns:1fr;gap:0}
   .stick{display:none}
