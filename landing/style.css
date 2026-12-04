@@ -1,7 +1,7 @@
 /* Landing di Keepo. Palette e font presi da index.html dell'app. */
 :root{
   --bg:#F3F5F9; --card:#FFFFFF; --fill:#E9EDF4; --fill2:#F5F7FB;
-  --line:rgba(16,28,60,.09); --ink:#111C38; --ink2:#5E6984; --ink3:#69738E;
+  --line:rgba(16,28,60,.09); --ink:#111C38; --ink2:#5E6984; --ink3:#646E89;
   --navy:#162448; --navy-2:#26386A; --rim:#46609C;
   --green:#18795C; --green-soft:#E1F1EB; --neg:#C0362C;
   --bar:rgba(243,245,249,.82); --tile:#FFFFFF;
@@ -149,7 +149,8 @@ section{scroll-margin-top:72px}
 /* installazione */
 .install{background:var(--card);border-block:1px solid var(--line)}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-.way{background:var(--bg);border-radius:var(--r);padding:28px}
+.way{background:var(--bg);border-radius:var(--r);padding:28px;min-width:0}
+@media (max-width:400px){.way{padding:22px}.kbd{white-space:normal}}
 .way h3{font-size:21px;font-weight:680;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .way small{display:block;color:var(--ink3);font-size:14px;margin-top:6px}
 .way ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
