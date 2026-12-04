@@ -191,47 +191,74 @@
     });
   }
 
-  // la mascotte che ti accompagna: compare quando la hero esce, si inclina mentre scorri,
-  // in ogni sezione salta e dice una frase
+  // la mascotte grande: all'inizio è accanto al MacBook, poi viaggia con lo scorrimento.
+  // In ogni sezione va da un lato (sinistra/destra), si inclina mentre si sposta, salta e dice una frase.
   const buddy = $("#buddy");
   if (buddy) {
-    const bm = $(".mascot", buddy), bb = $(".bubble", buddy);
-    let inHero = true, inEnd = false, sayT, said = "";
+    const bm = $(".mascot", buddy), bb = $(".bubble", buddy), mac = $(".hero .mac");
+    let sayT, said = "";
     const jump = () => { if (reduce) return; bm.classList.remove("jump"); void bm.offsetWidth; bm.classList.add("jump"); };
     window.keepoSays = (text, delay = 0) => {
       if (!text || text === said) return;
       clearTimeout(sayT);
       sayT = setTimeout(() => {
-        if (!buddy.classList.contains("show")) return;
+        if (buddy.classList.contains("gone")) return;
         said = text; bb.textContent = text; bb.classList.add("show"); jump();
         sayT = setTimeout(() => bb.classList.remove("show"), 3600);
       }, delay);
     };
-    const toggle = () => {
-      const on = !inHero && !inEnd;
-      if (on && !buddy.classList.contains("show")) setTimeout(jump, 250);
-      buddy.classList.toggle("show", on);
-      if (!on) bb.classList.remove("show");
+    // da che lato sta in ogni sezione
+    const sides = [[".good", "r"], [".hl", "l"], [".calc-sec", "r"], [".dark", "l"], ["#privacy", "r"], [".inst-sec", "l"], [".faq-sec", "r"]]
+      .map(([s, side]) => [$(s), side]).filter(([el]) => el);
+    const end = $(".end");
+    const size = () => buddy.offsetWidth;
+    const target = () => {
+      const s = size(), vw = document.documentElement.clientWidth, vh = innerHeight;
+      // accanto al MacBook, in basso a sinistra, come se ci fosse seduta davanti
+      const r = mac.getBoundingClientRect();
+      const hx = Math.max(4, r.left - s * .5), hy = r.bottom - s * 1.08;
+      // il lato della sezione che occupa il centro dello schermo
+      let side = "r";
+      for (const [el, sd] of sides) { const b = el.getBoundingClientRect(); if (b.top < vh * .55) side = sd; }
+      const m = vw < 600 ? 8 : 18;
+      const sx = side === "l" ? m : vw - s - m, sy = vh * (vw < 600 ? .62 : .56);
+      // passaggio graduale dalla hero al viaggio
+      const t = Math.min(1, Math.max(0, (vh * .55 - r.bottom) / (vh * .35) + 1));
+      const k = 1 - Math.min(1, Math.max(0, (r.bottom - vh * .25) / (vh * .5)));
+      return { x: hx + (sx - hx) * k, y: hy + (sy - hy) * k, side: k > .5 ? side : "l", t };
     };
-    new IntersectionObserver(([e]) => { inHero = e.isIntersecting; toggle(); }).observe($(".hero"));
-    new IntersectionObserver(([e]) => { inEnd = e.isIntersecting; toggle(); }).observe($(".end"));
+    let x = 0, y = 0, first = true, lastSide = "";
+    const place = () => {
+      const g = target();
+      if (first || reduce) { x = g.x; y = g.y; first = false; }
+      else { x += (g.x - x) * .12; y += (g.y - y) * .12; }
+      const vx = g.x - x;
+      buddy.style.setProperty("--x", x.toFixed(1) + "px");
+      buddy.style.setProperty("--y", y.toFixed(1) + "px");
+      if (!reduce) buddy.style.setProperty("--lean", Math.max(-18, Math.min(18, vx * .08)).toFixed(1) + "deg");
+      if (g.side !== lastSide) { buddy.classList.toggle("side-l", g.side === "l"); buddy.classList.toggle("side-r", g.side === "r"); lastSide = g.side; }
+      return Math.abs(g.x - x) + Math.abs(g.y - y) > .5;
+    };
+    // si muove solo quando serve: allo scorrimento, al ridimensionamento, finché non arriva
+    let raf = 0;
+    const loop = () => { raf = place() ? requestAnimationFrame(loop) : 0; };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    addEventListener("scroll", kick, { passive: true });
+    addEventListener("resize", () => { first = true; kick(); });
+    place(); buddy.classList.add("show");
+    // in fondo c'è già la mascotte grande: questa sparisce
+    new IntersectionObserver(([e]) => { buddy.classList.toggle("gone", e.isIntersecting); if (e.isIntersecting) bb.classList.remove("show"); }, { threshold: .35 }).observe(end);
     const secLines = { quanto: "Prova: scrivi quanto guadagni, il conto lo faccio io.", funzioni: "Ti faccio vedere come lavoro.",
       installa: "Aggiungimi alla schermata Home: dieci secondi.", privacy: "Quello che scrivi resta tra noi.", domande: "Chiedi pure." };
     const so = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && secLines[e.target.id]) setTimeout(() => window.keepoSays(secLines[e.target.id]), 300);
+      if (e.isIntersecting && secLines[e.target.id]) setTimeout(() => window.keepoSays(secLines[e.target.id]), 500);
     }), { rootMargin: "-35% 0px -55% 0px" });
     Object.keys(secLines).forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
-    const quips = ["Ehi! Sono Keepo.", "Scorri, scorri: ti seguo.", "Il prossimo acquisto, al momento giusto.", "Ci pensi ancora un giorno?"];
+    const quips = ["Ciao! Sono Keepo. Ti dico io quando un prezzo scende.", "Scorri, scorri: ti seguo.", "Il prossimo acquisto, al momento giusto.", "Ci pensi ancora un giorno?"];
     let q = 0;
     bm.addEventListener("click", () => { said = ""; window.keepoSays(quips[q++ % quips.length]); });
-    if (!reduce) {
-      let ly = scrollY, leanT;
-      addEventListener("scroll", () => {
-        const d = scrollY - ly; ly = scrollY;
-        buddy.style.setProperty("--lean", Math.max(-14, Math.min(14, d * .5)).toFixed(1) + "deg");
-        clearTimeout(leanT); leanT = setTimeout(() => buddy.style.setProperty("--lean", "0deg"), 140);
-      }, { passive: true });
-    }
+    // saluta appena la pagina è pronta
+    setTimeout(() => window.keepoSays(quips[q++]), reduce ? 0 : 1500);
   }
 
   // le narici guardano il puntatore
@@ -253,7 +280,4 @@
     }, { passive: true });
   }
 
-  // la mascotte sul Mac saluta appena apri la pagina
-  const pal = $("[data-pal]");
-  if (pal && !reduce) setTimeout(() => pal.click(), 1400);
 })();
