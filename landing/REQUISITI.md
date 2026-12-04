@@ -58,6 +58,19 @@ Funzioni da raccontare (dalla guida, `guida/index.html`):
 5. **FAQ**: dalla guida (dati al sicuro, saldo degli obiettivi, metti da parte, box deposito, interessi, serve un account?).
 6. **CTA finale + footer**: "Apri l'app", link a guida, privacy, termini.
 
+## Direzione scelta (fase 2): "Il telefono racconta"
+
+Scelta fra tre proposte (A telefono che racconta, B bento con mascotte, C notte navy). Struttura e comportamento
+presi da 21st, stile di Keepo:
+
+- Hero con telefono che si raddrizza allo scroll: [Phone Scroll Hero](https://21st.dev/@ruixen.ui/components/phone-scroll-hero)
+- Telefono fisso che cambia schermata mentre scorrono le funzioni: [Scroll 01](https://21st.dev/@felipemenezes098/components/scroll-01),
+  [Sticky Content Wrapper](https://21st.dev/@hyperiux/components/sticky-content-wrapper)
+- FAQ ad accordion, una aperta alla volta: [Accordion](https://21st.dev/@ddoemonn/components/accordion)
+- Footer con la scritta gigante: [Footer with Suite](https://21st.dev/@scrollxui/components/footer-with-suite)
+
+Tutto riscritto in HTML/CSS/JS senza librerie. Screenshot rigenerabili con `?demo&scene=<nome>` a 390×844, 2x, chiaro e scuro.
+
 ## Vincoli tecnici
 
 - HTML/CSS/JS statico, nessuna build (come il resto del repo). Componenti React di 21st riscritti in vanilla.
@@ -69,8 +82,9 @@ Funzioni da raccontare (dalla guida, `guida/index.html`):
 
 ## Punti aperti
 
-- La registrazione è aperta a tutti? Il README consiglia di chiudere i nuovi iscritti; se resta chiusa,
-  la landing deve dirlo (es. "per ora su invito" o "usala senza account sul tuo dispositivo").
+- Registrazione: deciso che **chiunque può creare un account**. La landing invita a "Crea il tuo account gratis".
+  Da verificare su Supabase: Authentication → Sign In / Providers → "Allow new users to sign up" deve essere acceso
+  (il README consigliava di spegnerlo quando l'app era solo personale).
 - Il service worker dell'app (`sw.js`, scope `./`) controlla anche `landing/` per chi ha già aperto l'app:
   scarica dalla rete come sempre, ma mette in cache anche le immagini della landing e offline mostra l'app.
   Non è un problema per ora; se dà fastidio basta un `if (url.pathname.includes("/landing/")) return;` in `sw.js`,
