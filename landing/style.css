@@ -1,7 +1,7 @@
 /* Landing di Keepo.
-   Struttura presa da getcanopy.pro: sfondo chiaro e liscio, font di sistema Apple,
-   il prodotto vero in primo piano (MacBook Pro M5 argento e iPhone), una fascia scura per Mac + iPhone e privacy.
-   Colori dall'app: inchiostro navy, verde dei soldi in entrata. */
+   Sfondo chiaro e liscio, font di sistema Apple, il prodotto vero in primo piano
+   (MacBook Pro argento e iPhone), una fascia scura per Mac + iPhone e privacy.
+   Colori e mascotte presi dall'app. */
 :root{
   --bg:#F3F5F9; --card:#FFFFFF; --soft:#E9EDF4; --soft-h:#DFE4EE;
   --ink:#111C38; --ink2:#5E6984; --ink3:#A4ACBF; --hair:rgba(16,28,60,.09); --on-ink:#FFFFFF;
@@ -216,7 +216,6 @@ button{font:inherit;color:inherit}
 
 /* fine pagina */
 .end{padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px)}
-.end .mascot{width:clamp(170px,20vw,240px);margin:0 auto 34px}
 .end .h2{max-width:760px;margin-inline:auto}
 footer{padding:20px 0 0;overflow:hidden}
 .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -296,3 +295,12 @@ footer{padding:20px 0 0;overflow:hidden}
 .mac-photo .mac-shots img{width:100%;height:100%;object-fit:contain}
 .hero .mac-photo{margin:-6% -4% -4% 0;width:108%}
 .duo-mac.mac-photo{max-width:760px}
+
+/* le cose che fa: la sezione resta ferma e le schede passano di lato mentre scorri */
+.hl.pinned{padding:0}
+.hl.pinned .hl-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:56px;overflow:hidden}
+.hl.pinned .track{scroll-snap-type:none;overflow-x:hidden;margin-top:28px}
+.skip-btn{height:52px;border-radius:999px;border:0;background:var(--soft);padding:0 20px;font:600 15px/1 var(--font);color:var(--ink);display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s}
+.skip-btn:hover{background:var(--soft-h)}
+/* nella hero il fumetto sta a sinistra, accanto ai bottoni: così non copre lo schermo del Mac */
+@media (min-width:900px){.buddy.in-hero .bubble{left:auto;right:calc(100% + 8px);top:auto;bottom:2%;border-radius:16px 16px 4px 16px}}

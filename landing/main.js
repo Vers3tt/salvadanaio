@@ -27,68 +27,65 @@
   const macPics = $$(".hero .mac-shots picture");
   tablist($$(".hero .seg [role=tab]"), (t, i) => macPics.forEach((p, k) => p.classList.toggle("on", k === i)));
 
-  // le cose che fa: scorrono da sole ogni 6 secondi, i puntini seguono la scheda visibile
-  const track = $("#track"), cards = track ? $$(".card", track) : [], dots = $$(".dots button"), pauseBtn = $("#pause");
+  // le cose che fa: mentre scorri la pagina la sezione resta ferma e le schede passano di lato da sole.
+  // "Salta" porta alla sezione dopo. Se lo schermo è troppo basso (o con meno animazioni) si scorre di lato a mano.
+  const hl = $(".hl"), pin = $(".hl-pin"), track = $("#track"), cards = track ? $$(".card", track) : [], dots = $$(".dots button"), skip = $("#skip");
   if (track) {
-    const DUR = 6000;
     const cardLines = ["Ogni spesa la trasformo in ore di lavoro.", "Tengo il conto di quello che vuoi comprare.",
       "Ogni mattina ricontrollo il prezzo. Ti avviso io.", "Questa sono io, nell'app!", "Tutti i conti in un numero solo.",
       "Marco ti deve una pizza. Me lo ricordo io.", "Ristoranti all'80%. Andiamoci piano."];
-    let cur = 0, playing = !reduce, held = false, prog = 0, last = 0, raf = 0;
-    const fillOf = i => dots[i].querySelector("i");
+    const n = cards.length, SPEED = .75; // pixel di scorrimento verticale per ogni pixel di lato
+    let cur = -1, pinned = false, dist = 0, run = 1, top0 = 0, lefts = [];
     const setDot = i => {
-      if (i !== cur) window.keepoSays?.(cardLines[i]);
-      cur = i; prog = 0;
-      dots.forEach((d, k) => { d.setAttribute("aria-selected", k === i); d.tabIndex = k === i ? 0 : -1; fillOf(k).style.removeProperty("--fill"); });
-      if (playing) fillOf(i).style.setProperty("--fill", 0);
+      if (i === cur) return;
+      if (cur !== -1) window.keepoSays?.(cardLines[i]);
+      cur = i;
+      dots.forEach((d, k) => { d.setAttribute("aria-selected", k === i); d.tabIndex = k === i ? 0 : -1; });
+    };
+    const ease = t => t < .3 ? 0 : t > .7 ? 1 : (u => u * u * (3 - 2 * u))((t - .3) / .4); // ogni scheda resta ferma un po'
+    const onScroll = () => {
+      if (!pinned) return;
+      const p = Math.min(1, Math.max(0, (scrollY - top0) / run)), s = p * (n - 1), i = Math.min(n - 2, Math.floor(s));
+      track.scrollLeft = lefts[i] + (lefts[i + 1] - lefts[i]) * ease(s - i);
+      setDot(Math.round(s));
+    };
+    const layout = () => {
+      hl.classList.remove("pinned"); hl.style.height = ""; track.scrollLeft = 0;
+      const need = pin.offsetHeight + 56;
+      pinned = !reduce && need <= innerHeight;
+      hl.classList.toggle("pinned", pinned);
+      dist = track.scrollWidth - track.clientWidth;
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      lefts = cards.map(c => Math.min(dist, c.offsetLeft - pad));
+      run = Math.max(1, dist * SPEED);
+      if (pinned) hl.style.height = innerHeight + run + "px";
+      top0 = hl.getBoundingClientRect().top + scrollY;
+      onScroll();
     };
     const go = i => {
-      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
-      track.scrollTo({ left: cards[i].offsetLeft - pad, behavior: reduce ? "instant" : "smooth" });
-      setDot(i);
+      if (pinned) scrollTo({ top: top0 + run * i / (n - 1) + 2, behavior: reduce ? "instant" : "smooth" });
+      else { track.scrollTo({ left: lefts[i], behavior: reduce ? "instant" : "smooth" }); setDot(i); }
     };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", layout);
+    addEventListener("load", layout);
+    layout(); setDot(0);
+    // a mano (schermi bassi): i puntini seguono la scheda visibile
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { const i = +e.target.dataset.i; if (i !== cur) setDot(i); }
+      if (!pinned && e.isIntersecting) setDot(+e.target.dataset.i);
     }), { root: track, threshold: .6 });
     cards.forEach(c => io.observe(c));
-    const tick = now => {
-      raf = requestAnimationFrame(tick);
-      const dt = last ? now - last : 0; last = now;
-      if (!playing || held || document.hidden) return;
-      prog = Math.min(1, prog + dt / DUR);
-      fillOf(cur).style.setProperty("--fill", prog.toFixed(3));
-      if (prog >= 1) go((cur + 1) % cards.length);
-    };
-    const setPlaying = on => {
-      playing = on;
-      pauseBtn.classList.toggle("paused", !on);
-      pauseBtn.setAttribute("aria-label", on ? "Metti in pausa" : "Fai scorrere da solo");
-      if (!on) fillOf(cur).style.removeProperty("--fill");
-    };
-    pauseBtn.addEventListener("click", () => setPlaying(!playing));
     dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
     $(".dots").addEventListener("keydown", e => {
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (!d) return;
       e.preventDefault();
-      const n = (cur + d + cards.length) % cards.length; go(n); dots[n].focus();
+      const k = Math.min(n - 1, Math.max(0, cur + d)); go(k); dots[k].focus();
     });
-    // si ferma mentre ci sei sopra; se lo scorri tu, smette di andare da solo
-    track.addEventListener("pointerenter", () => { held = true; });
-    track.addEventListener("pointerleave", () => { held = false; });
-    track.addEventListener("focusin", () => { held = true; });
-    track.addEventListener("focusout", () => { held = false; });
-    track.addEventListener("touchstart", () => setPlaying(false), { passive: true });
-    track.addEventListener("wheel", e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) setPlaying(false); }, { passive: true });
-    setPlaying(playing);
-    setDot(0);
-    if (!reduce) {
-      // gira solo quando la sezione è sullo schermo
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !raf) { last = 0; raf = requestAnimationFrame(tick); }
-        else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
-      }).observe(track);
-    }
+    skip?.addEventListener("click", () => {
+      const next = hl.nextElementSibling;
+      scrollTo({ top: next.getBoundingClientRect().top + scrollY - 40, behavior: reduce ? "instant" : "smooth" });
+    });
   }
 
   // FAQ: una domanda aperta alla volta, con l'altezza animata
@@ -180,7 +177,7 @@
 
   // entrate leggere allo scroll
   if (!reduce && "IntersectionObserver" in window) {
-    const els = $$(".good .h2, .facts li, .hl .h2, .calc, .duo, .dark .big-t, .dark .sub, .pcards li, .inst, .faq, .end .wrap > *");
+    const els = $$(".good .h2, .facts li, .calc, .duo, .dark .big-t, .dark .sub, .pcards li, .inst, .faq, .end .wrap > *");
     const ro = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); }
     }), { rootMargin: "0px 0px -8% 0px" });
@@ -210,8 +207,41 @@
     // da che lato sta in ogni sezione
     const sides = [[".good", "r"], [".hl", "l"], [".calc-sec", "r"], [".dark", "l"], ["#privacy", "r"], [".inst-sec", "l"], [".faq-sec", "r"]]
       .map(([s, side]) => [$(s), side]).filter(([el]) => el);
-    const end = $(".end");
     const size = () => buddy.offsetWidth, vw = () => document.documentElement.clientWidth;
+    // cerca un posto libero: niente prezzi, testi, foto o telefoni sotto la mascotte.
+    // Prova varie altezze sul lato della sezione, poi il bordo dello schermo; ricalcola al massimo ogni 300 ms.
+    const CONTENT = "p,h1,h2,h3,li,label,input,button,a,img,picture,summary,output,.phone,.mac,.seg,.dots,.res,.result";
+    const busy = (px, py) => {
+      const el = document.elementsFromPoint(px, py).find(e => !buddy.contains(e));
+      return el && el.closest(CONTENT) ? 1 : 0;
+    };
+    const free = (x0, y0, s) => {
+      // griglia fitta su tutta la moneta (e un po' di margine intorno), ombra compresa; al primo intoppo scarta il posto
+      const bh = buddy.offsetHeight;
+      for (const fy of [.45, .2, .7, -.04, .95, 1.06]) for (const fx of [.5, .2, .8, -.06, 1.06]) if (busy(x0 + s * fx, y0 + bh * fy)) return false;
+      return true;
+    };
+    let cache = null, cacheT = 0, cacheKey = "";
+    const spot = (side, s, vw, vh, off, sx, sy) => {
+      const now = performance.now(), key = side + vw + "x" + vh;
+      if (cache && key === cacheKey && now - cacheT < 200) return cache;
+      const edge = vw < 600 ? 8 : 18, bh = buddy.offsetHeight;
+      // posti da provare, dal preferito al meno preferito: il lato della sezione, il bordo, poi altri punti dello schermo
+      const xs = [[sx, 0], [side === "l" ? edge : vw - s - edge, 1.5]];
+      for (const f of [.3, .5, .7, .2, .8]) xs.push([vw * f - s / 2, 2.5]);
+      const cands = [];
+      for (const [cx, px] of xs) for (let f = .14; f <= .86; f += .06) {
+        const cy = vh * f - bh / 2;
+        if (cy < 64 || cy + bh > vh - 8 || cx < 0 || cx + s > vw) continue;
+        cands.push([px + Math.abs(cy - sy) / vh * 3, cx, cy]);
+      }
+      cands.sort((a, b) => a[0] - b[0]);
+      const ok = cands.find(([, cx, cy]) => free(cx, cy, s));
+      // nessun posto libero (succede sul telefono): si nasconde a metà dietro il bordo e fa capolino
+      const best = ok ? { x: ok[1], y: ok[2] } : { x: side === "l" ? -s * .62 : vw - s * .38, y: sy, peek: true };
+      cache = best; cacheT = now; cacheKey = key;
+      return best;
+    };
     const target = () => {
       const s = size(), vw = document.documentElement.clientWidth, vh = innerHeight;
       // accanto al MacBook, in basso a sinistra, come se ci fosse seduta davanti
@@ -222,11 +252,13 @@
       for (const [el, sd] of sides) { const b = el.getBoundingClientRect(); if (b.top < vh * .55) side = sd; }
       // più verso il centro: sul computer a circa un ottavo dal bordo, verso il contenuto, a metà altezza
       const off = vw < 600 ? 8 : Math.max(18, vw * .13 - s / 2);
-      const sx = side === "l" ? off : vw - s - off, sy = vh * (vw < 600 ? .6 : .5) - s / 2;
+      let sx = side === "l" ? off : vw - s - off, sy = vh * (vw < 600 ? .6 : .5) - s / 2;
+      const sp = spot(side, s, vw, vh, off, sx, sy);
+      sx = sp.x; sy = sp.y;
       // passaggio graduale dalla hero al viaggio
       const t = Math.min(1, Math.max(0, (vh * .55 - r.bottom) / (vh * .35) + 1));
       const k = 1 - Math.min(1, Math.max(0, (r.bottom - vh * .1) / (vh * .8)));
-      return { x: hx + (sx - hx) * k, y: hy + (sy - hy) * k, side: k > .5 ? side : "l", t };
+      return { x: hx + (sx - hx) * k, y: hy + (sy - hy) * k, side: k > .5 ? (sx + s / 2 < vw / 2 ? "l" : "r") : "l", t, hero: k < .5 };
     };
     let x = 0, y = 0, first = true, lastSide = "";
     let last = 0;
@@ -245,6 +277,7 @@
       buddy.style.setProperty("--x", x.toFixed(1) + "px");
       buddy.style.setProperty("--y", y.toFixed(1) + "px");
       if (!reduce) buddy.style.setProperty("--lean", Math.max(-18, Math.min(18, vx * .08)).toFixed(1) + "deg");
+      buddy.classList.toggle("in-hero", g.hero);
       if (g.side !== lastSide) { buddy.classList.toggle("side-l", g.side === "l"); buddy.classList.toggle("side-r", g.side === "r"); lastSide = g.side; }
       return Math.abs(g.x - x) + Math.abs(g.y - y) > .5;
     };
@@ -256,7 +289,6 @@
     addEventListener("resize", () => { first = true; kick(); });
     place(); buddy.classList.add("show");
     // in fondo c'è già la mascotte grande: questa sparisce
-    new IntersectionObserver(([e]) => { buddy.classList.toggle("gone", e.isIntersecting); if (e.isIntersecting) bb.classList.remove("show"); }, { threshold: .35 }).observe(end);
     const secLines = { quanto: "Prova: scrivi quanto guadagni, il conto lo faccio io.", funzioni: "Ti faccio vedere come lavoro.",
       installa: "Aggiungimi alla schermata Home: dieci secondi.", privacy: "Quello che scrivi resta tra noi.", domande: "Chiedi pure." };
     const so = new IntersectionObserver(es => es.forEach(e => {

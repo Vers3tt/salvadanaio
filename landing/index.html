@@ -23,8 +23,8 @@
 <meta property="og:image:alt" content="Keepo sul MacBook, con la mascotte">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://vers3tt.github.io/salvadanaio/landing/">
-<link rel="preload" as="image" href="img/mac3q-light-home.webp" media="(prefers-color-scheme: light)">
-<link rel="preload" as="image" href="img/mac3q-dark-home.webp" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="image" href="img/macfront-light-home.webp" media="(prefers-color-scheme: light)">
+<link rel="preload" as="image" href="img/macfront-dark-home.webp" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js");(()=>{let d=0;const go=()=>{if(d)return;d=1;document.documentElement.classList.add("ready");setTimeout(()=>document.getElementById("splash")?.remove(),500)};addEventListener("load",go);setTimeout(go,2500)})()</script>
 </head>
@@ -53,7 +53,7 @@
         <p class="fine">Su iPhone, Android e Mac. Si apre dal browser.</p>
       </div>
       <div class="hero-device">
-        <div class="mac mac-photo"><div class="mac-shots"><picture class="on"><source srcset="img/mac3q-dark-home.webp" media="(prefers-color-scheme: dark)"><img src="img/mac3q-light-home.webp" width="1600" height="1067" alt="Keepo sul Mac: la Home con il saldo, il grafico, i soldi da ricevere e i box deposito" decoding="async"></picture><picture><source srcset="img/mac3q-dark-movimenti.webp" media="(prefers-color-scheme: dark)"><img src="img/mac3q-light-movimenti.webp" width="1600" height="1067" alt="Keepo sul Mac: l'elenco dei movimenti" loading="lazy" decoding="async"></picture><picture><source srcset="img/mac3q-dark-obiettivi.webp" media="(prefers-color-scheme: dark)"><img src="img/mac3q-light-obiettivi.webp" width="1600" height="1067" alt="Keepo sul Mac: gli obiettivi con i giorni di lavoro" loading="lazy" decoding="async"></picture></div></div>
+        <div class="mac mac-photo"><div class="mac-shots"><picture class="on"><source srcset="img/macfront-dark-home.webp" media="(prefers-color-scheme: dark)"><img src="img/macfront-light-home.webp" width="1600" height="1067" alt="Keepo sul Mac: la Home con il saldo, il grafico, i soldi da ricevere e i box deposito" decoding="async"></picture><picture><source srcset="img/macfront-dark-movimenti.webp" media="(prefers-color-scheme: dark)"><img src="img/macfront-light-movimenti.webp" width="1600" height="1067" alt="Keepo sul Mac: l'elenco dei movimenti" loading="lazy" decoding="async"></picture><picture><source srcset="img/macfront-dark-obiettivi.webp" media="(prefers-color-scheme: dark)"><img src="img/macfront-light-obiettivi.webp" width="1600" height="1067" alt="Keepo sul Mac: gli obiettivi con i giorni di lavoro" loading="lazy" decoding="async"></picture></div></div>
         <div class="seg" role="tablist" aria-label="Schermata del Mac">
           <button type="button" role="tab" aria-selected="true" data-shot="0">Home</button>
           <button type="button" role="tab" aria-selected="false" data-shot="1" tabindex="-1">Movimenti</button>
@@ -75,9 +75,9 @@
     </div>
   </section>
 
-  <section class="hl" id="funzioni" aria-labelledby="h-t">
+  <section class="hl" id="funzioni" aria-labelledby="h-t"><div class="hl-pin">
     <div class="wrap"><h2 id="h-t" class="h2">Le cose che fa.</h2></div>
-    <div class="track" id="track" tabindex="0" aria-label="Funzioni di Keepo, scorri di lato">
+    <div class="track" id="track" tabindex="0" aria-label="Funzioni di Keepo">
       <article class="card" data-i="0"><p><b>Ogni spesa in ore di lavoro.</b> Scrivi una volta quanto guadagni. Da lì quella spesa da 16,68 € al supermercato è un'ora e 35 minuti. Si segna in tre tocchi, o con la foto dello scontrino.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-scontrino.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-scontrino.jpg" width="640" height="1391" alt="Nuova spesa da 16,68 euro: circa un'ora e 35 minuti di lavoro, con lo scontrino letto" loading="lazy" decoding="async"></picture></div></div></article>
       <article class="card" data-i="1"><p><b>Metti da parte per quello che vuoi.</b> Sneakers, cuffie, la fotocamera. Per ognuno vedi quanto manca e quanti giorni di lavoro vale. A volte basta quel numero per cambiare idea.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-obiettivi.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-obiettivi.jpg" width="640" height="1391" alt="Obiettivi: sneakers raggiunte, cuffie wireless e fotocamera, ognuno con i giorni di lavoro" loading="lazy" decoding="async"></picture></div></div></article>
       <article class="card" data-i="2"><p><b>Lo compri quando costa meno.</b> Incolli il link e Keepo legge nome, prezzo e foto. Ogni mattina ricontrolla e ti dice quando è il più basso visto finora.</p><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><picture><source srcset="img/dark-prezzo.jpg" media="(prefers-color-scheme: dark)"><img src="img/light-prezzo.jpg" width="640" height="1391" alt="Grafico del prezzo delle cuffie su amazon.it, al minimo visto: 249 euro" loading="lazy" decoding="async"></picture></div></div></article>
@@ -96,9 +96,9 @@
         <button type="button" role="tab" aria-selected="false" aria-label="Soldi in arrivo, soldi messi via." data-go="5"><i></i></button>
         <button type="button" role="tab" aria-selected="false" aria-label="Dove vanno i soldi." data-go="6"><i></i></button>
       </div>
-      <button class="pause" type="button" id="pause" aria-label="Ferma lo scorrimento automatico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      <button class="skip-btn" type="button" id="skip">Salta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
     </div>
-  </section>
+  </div></section>
 
   <section class="calc-sec" id="quanto" aria-labelledby="c-t">
     <div class="wrap">
@@ -132,7 +132,7 @@
   <section class="dark" aria-labelledby="d-t">
     <div class="wrap">
       <div class="duo">
-        <div class="mac mac-photo duo-mac"><div class="mac-shots"><picture class="on"><img src="img/mac3q-dark-home.webp" width="1600" height="1067" alt="Keepo sul Mac in modo scuro: la Home con il saldo" loading="lazy" decoding="async"></picture></div></div>
+        <div class="mac mac-photo duo-mac"><div class="mac-shots"><picture class="on"><img src="img/macfront-dark-home.webp" width="1600" height="1067" alt="Keepo sul Mac in modo scuro: la Home con il saldo" loading="lazy" decoding="async"></picture></div></div>
         <div class="duo-phone"><div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><img src="img/dark-home.jpg" width="640" height="1391" alt="La stessa Home di Keepo sull'iPhone, in modo scuro" loading="lazy" decoding="async"></div></div></div>
       </div>
       <h2 id="d-t" class="big-t center">Sul Mac e sull'iPhone.<br>Lo stesso Keepo.</h2>
@@ -205,7 +205,6 @@
 
   <section class="end" aria-labelledby="e-t">
     <div class="wrap center">
-      <button class="mascot" type="button" aria-label="Keepo, la mascotte: toccala per farla saltare" data-mascot><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg><span class="bubble" role="status" aria-live="polite"></span></button>
       <h2 id="e-t" class="h2">Il prossimo acquisto,<br><span class="dim">fallo al momento giusto.</span></h2>
       <div class="ctas center">
         <a class="pill pill-dark" href="../">Crea il tuo account <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
