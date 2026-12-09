@@ -34,7 +34,7 @@
     const cardLines = ["Ogni spesa la trasformo in ore di lavoro.", "Tengo il conto di quello che vuoi comprare.",
       "Ogni mattina ricontrollo il prezzo. Ti avviso io.", "Questa sono io, nell'app!", "Tutti i conti in un numero solo.",
       "Marco ti deve una pizza. Me lo ricordo io.", "Ristoranti all'80%. Andiamoci piano."];
-    const n = cards.length, SPEED = .75; // pixel di scorrimento verticale per ogni pixel di lato
+    const n = cards.length, SPEED = 1.15; // pixel di scorrimento verticale per ogni pixel di lato
     let cur = -1, pinned = false, dist = 0, run = 1, top0 = 0, lefts = [];
     const setDot = i => {
       if (i === cur) return;
@@ -42,16 +42,29 @@
       cur = i;
       dots.forEach((d, k) => { d.setAttribute("aria-selected", k === i); d.tabIndex = k === i ? 0 : -1; });
     };
-    const ease = t => t < .3 ? 0 : t > .7 ? 1 : (u => u * u * (3 - 2 * u))((t - .3) / .4); // ogni scheda resta ferma un po'
+    const ease = t => t < .12 ? 0 : t > .88 ? 1 : (u => u * u * (3 - 2 * u))((t - .12) / .76); // ogni scheda resta ferma solo un attimo
     const onScroll = () => {
       if (!pinned) return;
       const p = Math.min(1, Math.max(0, (scrollY - top0) / run)), s = p * (n - 1), i = Math.min(n - 2, Math.floor(s));
-      track.scrollLeft = lefts[i] + (lefts[i + 1] - lefts[i]) * ease(s - i);
+      goal = lefts[i] + (lefts[i + 1] - lefts[i]) * ease(s - i);
       setDot(Math.round(s));
+      if (!slRaf) { slLast = 0; slRaf = requestAnimationFrame(glide); }
+    };
+    // le schede non saltano: scivolano verso il punto giusto, anche se la rotellina va a scatti
+    let goal = 0, sl = 0, slRaf = 0, slLast = 0;
+    const glide = now => {
+      const dt = Math.min(50, slLast ? now - slLast : 16.7) / 1000; slLast = now;
+      sl += (goal - sl) * (1 - Math.exp(-dt * 7));
+      if (Math.abs(goal - sl) < .5) sl = goal;
+      track.scrollLeft = sl;
+      slRaf = sl === goal ? 0 : requestAnimationFrame(glide);
     };
     const layout = () => {
-      hl.classList.remove("pinned"); hl.style.height = ""; track.scrollLeft = 0;
-      const need = pin.offsetHeight + 56;
+      hl.classList.remove("pinned"); hl.style.height = ""; track.scrollLeft = 0; sl = goal = 0;
+      // misura quanto è alta la sezione nella versione ferma (sul telefono le schede sono più basse)
+      hl.classList.add("pinned", "measuring");
+      const need = pin.offsetHeight;
+      hl.classList.remove("measuring");
       pinned = !reduce && need <= innerHeight;
       hl.classList.toggle("pinned", pinned);
       dist = track.scrollWidth - track.clientWidth;
@@ -199,8 +212,9 @@
       if (!text || text === said) return;
       clearTimeout(sayT);
       sayT = setTimeout(() => {
-        if (buddy.classList.contains("gone")) return;
-        said = text; bb.textContent = text; bb.classList.add("show"); jump();
+        // quando fa capolino dal bordo (sul telefono) sta zitta: il fumetto coprirebbe la pagina
+        if (buddy.classList.contains("peek")) return;
+        said = text; bb.textContent = text; bb.classList.add("show");
         sayT = setTimeout(() => bb.classList.remove("show"), 3600);
       }, delay);
     };
@@ -221,10 +235,16 @@
       for (const fy of [.45, .2, .7, -.04, .95, 1.06]) for (const fx of [.5, .2, .8, -.06, 1.06]) if (busy(x0 + s * fx, y0 + bh * fy)) return false;
       return true;
     };
-    let cache = null, cacheT = 0, cacheKey = "";
+    // calma: mentre scorri resta dov'è; quando ti fermi controlla il suo posto e si sposta solo se copre qualcosa
+    let cache = null, cacheKey = "", lastScroll = 0, idleT = 0;
+    addEventListener("scroll", () => {
+      lastScroll = performance.now();
+      clearTimeout(idleT); idleT = setTimeout(() => kick(), 450);
+    }, { passive: true });
     const spot = (side, s, vw, vh, off, sx, sy) => {
-      const now = performance.now(), key = side + vw + "x" + vh;
-      if (cache && key === cacheKey && now - cacheT < 200) return cache;
+      const now = performance.now(), key = vw + "x" + vh;
+      if (cache && key === cacheKey && now - lastScroll < 420) return cache;
+      if (cache && key === cacheKey && !cache.peek && x > -1 && x + s < vw + 1 && free(x, y, s)) return (cache = { x, y });
       const edge = vw < 600 ? 8 : 18, bh = buddy.offsetHeight;
       // posti da provare, dal preferito al meno preferito: il lato della sezione, il bordo, poi altri punti dello schermo
       const xs = [[sx, 0], [side === "l" ? edge : vw - s - edge, 1.5]];
@@ -239,7 +259,7 @@
       const ok = cands.find(([, cx, cy]) => free(cx, cy, s));
       // nessun posto libero (succede sul telefono): si nasconde a metà dietro il bordo e fa capolino
       const best = ok ? { x: ok[1], y: ok[2] } : { x: side === "l" ? -s * .62 : vw - s * .38, y: sy, peek: true };
-      cache = best; cacheT = now; cacheKey = key;
+      cache = best; cacheKey = key;
       return best;
     };
     const target = () => {
@@ -285,7 +305,7 @@
       if (first || reduce) { x = tx; y = ty; sc = tsc; vx = vy = 0; first = false; moving = false; }
       else if (docked) { x = tx; y = ty; sc = tsc; vx = vy = 0; moving = false; }
       else {
-        const k = 26, c = 2 * Math.sqrt(k) * .95, max = vw() < 600 ? 420 : 640;
+        const k = 12, c = 2 * Math.sqrt(k), max = vw() < 600 ? 240 : 340;
         vx += (k * (tx - x) - c * vx) * dt; vy += (k * (ty - y) - c * vy) * dt;
         const sp = Math.hypot(vx, vy); if (sp > max) { vx *= max / sp; vy *= max / sp; }
         x += vx * dt; y += vy * dt;
@@ -295,7 +315,7 @@
         const left = Math.abs(tx - x) + Math.abs(ty - y);
         if (dock && left < 2 && Math.abs(tsc - sc) < .01) { docked = true; x = tx; y = ty; sc = tsc; }
         moving = !docked && (left > .5 || Math.hypot(vx, vy) > 3 || Math.abs(tsc - sc) > .003);
-        if (!moving || docked) { if (travel > 160) jump(); travel = 0; vx = vy = 0; }
+        if (!moving || docked) { if (travel > 420) jump(); travel = 0; vx = vy = 0; }
       }
       buddy.style.setProperty("--x", x.toFixed(1) + "px");
       buddy.style.setProperty("--y", y.toFixed(1) + "px");
@@ -304,6 +324,7 @@
       buddy.style.setProperty("--lean", Math.max(-6, Math.min(6, vx * .012)).toFixed(2) + "deg");
       buddy.classList.toggle("in-hero", g.hero);
       buddy.classList.toggle("docked", dock);
+      const pk = x < -2 || x + s * sc > vw() + 2; buddy.classList.toggle("peek", pk); if (pk) bb.classList.remove("show");
       if (dock) bb.classList.remove("show");
       if (g.side !== lastSide) { buddy.classList.toggle("side-l", g.side === "l"); buddy.classList.toggle("side-r", g.side === "r"); lastSide = g.side; }
       return moving;

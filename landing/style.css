@@ -308,3 +308,13 @@ footer{padding:20px 0 0;overflow:hidden}
 /* in fondo la moneta si ferma sopra la scritta finale, più grande */
 .end-spot{width:clamp(140px,15vw,210px);aspect-ratio:68/90;margin:0 auto 10px}
 .buddy.docked .bubble{display:none}
+/* sul telefono le schede sono più basse, così la sezione resta ferma e scorrono di lato anche lì */
+@media (max-width:760px){
+  .hl.pinned .hl-pin{padding-top:60px}
+  .hl.pinned .track{margin-top:18px}
+  .hl.pinned .card{min-height:0;gap:20px;padding:24px 22px 0}
+  .hl.pinned .card p{font-size:18px}
+  .hl.pinned .card .phone{--pw:min(190px,50vw);margin-bottom:-80px}
+  .hl.pinned .h2{font-size:34px}
+}
+.hl.measuring .hl-pin{position:static;height:auto}
