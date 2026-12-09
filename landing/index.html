@@ -29,7 +29,7 @@
 <script>document.documentElement.classList.add("js");(()=>{let d=0;const go=()=>{if(d)return;d=1;document.documentElement.classList.add("ready");setTimeout(()=>document.getElementById("splash")?.remove(),500)};addEventListener("load",go);setTimeout(go,2500)})()</script>
 </head>
 <body>
-<div class="splash" id="splash" aria-hidden="true"><div class="splash-m mascot"><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-m mascot"><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle class="m-rim" cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg></div></div>
 <a class="skip" href="#main">Vai al contenuto</a>
 
 <header class="top">
@@ -205,6 +205,7 @@
 
   <section class="end" aria-labelledby="e-t">
     <div class="wrap center">
+      <div class="end-spot" id="endSpot" aria-hidden="true"></div>
       <h2 id="e-t" class="h2">Il prossimo acquisto,<br><span class="dim">fallo al momento giusto.</span></h2>
       <div class="ctas center">
         <a class="pill pill-dark" href="../">Crea il tuo account <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -227,7 +228,7 @@
   </div>
   <div class="word" aria-hidden="true">Keepo</div>
 </footer>
-<div class="buddy" id="buddy"><button class="mascot" type="button" aria-label="Keepo, la mascotte: toccala" data-mascot data-buddy><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg><span class="bubble" role="status" aria-live="polite"></span></button></div>
+<div class="buddy" id="buddy"><button class="mascot" type="button" aria-label="Keepo, la mascotte: toccala" data-mascot data-buddy><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle class="m-rim" cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg><span class="bubble" role="status" aria-live="polite"></span></button></div>
 <script src="main.js" defer></script>
 </body>
 </html>

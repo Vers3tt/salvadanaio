@@ -260,26 +260,53 @@
       const k = 1 - Math.min(1, Math.max(0, (r.bottom - vh * .1) / (vh * .8)));
       return { x: hx + (sx - hx) * k, y: hy + (sy - hy) * k, side: k > .5 ? (sx + s / 2 < vw / 2 ? "l" : "r") : "l", t, hero: k < .5 };
     };
-    let x = 0, y = 0, first = true, lastSide = "";
-    let last = 0;
+    // come si muove: una molla morbida (parte piano, arriva frenando, senza scatti) con una velocità massima.
+    // Mentre va di lato la moneta rotola: il bordo zigrinato gira di quanto si sposta, il muso resta dritto.
+    // Quando arriva dopo un bel tragitto fa un saltello, come se atterrasse.
+    // In fondo si ferma nel posto sopra la scritta finale e si ingrandisce; da lì scorre insieme alla pagina.
+    const spotEl = $("#endSpot");
+    let x = 0, y = 0, vx = 0, vy = 0, sc = 1, roll = 0, travel = 0, docked = false, first = true, lastSide = "", last = 0;
     const place = (now = performance.now()) => {
-      // tempo vero fra un fotogramma e l'altro: la stessa velocità su schermi a 60 e a 120 Hz
-      const dt = Math.min(64, last ? now - last : 16.7); last = now;
-      const g = target();
-      if (first || reduce) { x = g.x; y = g.y; first = false; }
-      else {
-        // va piano: si avvicina con calma e non supera mai una certa velocità
-        const f = 1 - Math.pow(.955, dt / 16.7), sp = (vw() < 600 ? 260 : 380) * dt / 1000;
-        const step = (d, max) => Math.max(-max, Math.min(max, d * f));
-        x += step(g.x - x, sp); y += step(g.y - y, sp * 1.5);
+      const dt = Math.min(50, last ? now - last : 16.7) / 1000; last = now;
+      const g = target(), s = size();
+      let tx = g.x, ty = g.y, tsc = 1, dock = false;
+      if (spotEl) {
+        const r = spotEl.getBoundingClientRect();
+        dock = r.top < innerHeight * .8 && r.bottom > -r.height;
+        if (dock) {
+          // grande quanto il posto, ma se in fondo alla pagina non c'è spazio sotto la barra in alto si rimpicciolisce un po'
+          const bh = buddy.offsetHeight;
+          tsc = Math.max(.7, Math.min(r.width / s, (r.bottom - 80) / bh));
+          tx = r.left + (r.width - s * tsc) / 2; ty = r.bottom - bh * tsc;
+        }
       }
-      const vx = (g.x - x) * .4;
+      if (!dock) docked = false;
+      let moving;
+      if (first || reduce) { x = tx; y = ty; sc = tsc; vx = vy = 0; first = false; moving = false; }
+      else if (docked) { x = tx; y = ty; sc = tsc; vx = vy = 0; moving = false; }
+      else {
+        const k = 26, c = 2 * Math.sqrt(k) * .95, max = vw() < 600 ? 420 : 640;
+        vx += (k * (tx - x) - c * vx) * dt; vy += (k * (ty - y) - c * vy) * dt;
+        const sp = Math.hypot(vx, vy); if (sp > max) { vx *= max / sp; vy *= max / sp; }
+        x += vx * dt; y += vy * dt;
+        sc += (tsc - sc) * (1 - Math.exp(-dt * 5));
+        travel += Math.hypot(vx, vy) * dt;
+        roll += vx * dt / (s * sc * .44) * 57.3;
+        const left = Math.abs(tx - x) + Math.abs(ty - y);
+        if (dock && left < 2 && Math.abs(tsc - sc) < .01) { docked = true; x = tx; y = ty; sc = tsc; }
+        moving = !docked && (left > .5 || Math.hypot(vx, vy) > 3 || Math.abs(tsc - sc) > .003);
+        if (!moving || docked) { if (travel > 160) jump(); travel = 0; vx = vy = 0; }
+      }
       buddy.style.setProperty("--x", x.toFixed(1) + "px");
       buddy.style.setProperty("--y", y.toFixed(1) + "px");
-      if (!reduce) buddy.style.setProperty("--lean", Math.max(-18, Math.min(18, vx * .08)).toFixed(1) + "deg");
+      buddy.style.setProperty("--sc", sc.toFixed(3));
+      buddy.style.setProperty("--roll", roll.toFixed(1) + "deg");
+      buddy.style.setProperty("--lean", Math.max(-6, Math.min(6, vx * .012)).toFixed(2) + "deg");
       buddy.classList.toggle("in-hero", g.hero);
+      buddy.classList.toggle("docked", dock);
+      if (dock) bb.classList.remove("show");
       if (g.side !== lastSide) { buddy.classList.toggle("side-l", g.side === "l"); buddy.classList.toggle("side-r", g.side === "r"); lastSide = g.side; }
-      return Math.abs(g.x - x) + Math.abs(g.y - y) > .5;
+      return moving;
     };
     // si muove solo quando serve: allo scorrimento, al ridimensionamento, finché non arriva
     let raf = 0;
@@ -288,7 +315,6 @@
     addEventListener("scroll", kick, { passive: true });
     addEventListener("resize", () => { first = true; kick(); });
     place(); buddy.classList.add("show");
-    // in fondo c'è già la mascotte grande: questa sparisce
     const secLines = { quanto: "Prova: scrivi quanto guadagni, il conto lo faccio io.", funzioni: "Ti faccio vedere come lavoro.",
       installa: "Aggiungimi alla schermata Home: dieci secondi.", privacy: "Quello che scrivi resta tra noi.", domande: "Chiedi pure." };
     const so = new IntersectionObserver(es => es.forEach(e => {
@@ -297,7 +323,7 @@
     Object.keys(secLines).forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
     const quips = ["Ciao! Sono Keepo. Ti dico io quando un prezzo scende.", "Scorri, scorri: ti seguo.", "Il prossimo acquisto, al momento giusto.", "Ci pensi ancora un giorno?"];
     let q = 0;
-    bm.addEventListener("click", () => { said = ""; window.keepoSays(quips[q++ % quips.length]); });
+    bm.addEventListener("click", () => { if (buddy.classList.contains("docked")) { jump(); return; } said = ""; window.keepoSays(quips[q++ % quips.length]); });
     // saluta appena la pagina è pronta
     setTimeout(() => window.keepoSays(quips[q++]), reduce ? 0 : 1500);
   }
