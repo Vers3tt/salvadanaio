@@ -247,9 +247,6 @@
       return false;
     };
     window.keepoCheck = () => { if (bb.classList.contains("show") && bubbleCovers()) bb.classList.remove("show"); kick(); };
-    // da che lato sta in ogni sezione
-    const sides = [[".good", "r"], [".hl", "l"], [".calc-sec", "r"], [".dark", "l"], ["#privacy", "r"], [".inst-sec", "l"], [".faq-sec", "r"]]
-      .map(([s, side]) => [$(s), side]).filter(([el]) => el);
     const size = () => buddy.offsetWidth, vw = () => document.documentElement.clientWidth;
     // cerca un posto libero: niente prezzi, testi, foto o telefoni sotto la mascotte.
     // Prova varie altezze sul lato della sezione, poi il bordo dello schermo; ricalcola al massimo ogni 300 ms.
@@ -273,21 +270,18 @@
     const spot = (side, s, vw, vh, off, sx, sy) => {
       const now = performance.now(), key = vw + "x" + vh;
       if (cache && key === cacheKey && now - lastScroll < 420) return cache;
+      // se l'angolo è libero torna (o resta) lì; altrimenti, se il posto dove si trova è libero, non si muove
+      if (free(sx, sy, s)) { cacheKey = key; return (cache = { x: sx, y: sy }); }
       if (cache && key === cacheKey && !cache.peek && x > -1 && x + s < vw + 1 && free(x, y, s)) return (cache = { x, y });
       const edge = vw < 600 ? 8 : 18, bh = buddy.offsetHeight;
-      // posti da provare, dal preferito al meno preferito: il lato della sezione, il bordo, poi altri punti dello schermo
-      const xs = [[sx, 0], [side === "l" ? edge : vw - s - edge, 1.5]];
-      for (const f of [.3, .5, .7, .2, .8]) xs.push([vw * f - s / 2, 2.5]);
-      const cands = [];
-      for (const [cx, px] of xs) for (let f = .14; f <= .86; f += .06) {
-        const cy = vh * f - bh / 2;
-        if (cy < 64 || cy + bh > vh - 8 || cx < 0 || cx + s > vw) continue;
-        cands.push([px + Math.abs(cy - sy) / vh * 3, cx, cy]);
-      }
+      // posti da provare: solo lungo il bordo destro, dal basso verso l'alto. Niente giri per lo schermo.
+      const cands = [], cx = vw - s - edge;
+      // sul telefono non sale nemmeno: o sta nell'angolo o fa capolino dal bordo
+      if (vw >= 600) for (let cy = sy - bh * .5; cy >= 64; cy -= bh * .5) cands.push([sy - cy, cx, cy]);
       cands.sort((a, b) => a[0] - b[0]);
       const ok = cands.find(([, cx, cy]) => free(cx, cy, s));
       // nessun posto libero (succede sul telefono): si nasconde a metà dietro il bordo e fa capolino
-      const best = ok ? { x: ok[1], y: ok[2] } : { x: side === "l" ? -s * .62 : vw - s * .38, y: sy, peek: true };
+      const best = ok ? { x: ok[1], y: ok[2] } : { x: vw - Math.min(s * .38, 18), y: sy, peek: true };
       cache = best; cacheKey = key;
       return best;
     };
@@ -296,17 +290,15 @@
       // accanto al MacBook, in basso a sinistra, come se ci fosse seduta davanti
       const r = mac.getBoundingClientRect();
       const hx = Math.max(4, r.left - s * .5), hy = r.bottom - s * (vw < 600 ? 1.3 : 1.08);
-      // il lato della sezione che occupa il centro dello schermo
-      let side = "r";
-      for (const [el, sd] of sides) { const b = el.getBoundingClientRect(); if (b.top < vh * .55) side = sd; }
-      // più verso il centro: sul computer a circa un ottavo dal bordo, verso il contenuto, a metà altezza
-      const off = vw < 600 ? 8 : Math.max(18, vw * .13 - s / 2);
-      let sx = side === "l" ? off : vw - s - off, sy = vh * (vw < 600 ? .6 : .5) - s / 2;
+      // un solo posto fisso: in basso a destra, come un aiutante che aspetta nell'angolo.
+      // Si sposta (in su, lungo il bordo) solo se lì sotto c'è qualcosa da leggere.
+      const side = "r", off = vw < 600 ? 8 : 18, bh = buddy.offsetHeight;
+      let sx = vw - s - off, sy = vh - bh - (vw < 600 ? 14 : 22);
       const sp = spot(side, s, vw, vh, off, sx, sy);
       sx = sp.x; sy = sp.y;
-      // passaggio graduale dalla hero al viaggio
+      // dalla hero all'angolo
       const t = Math.min(1, Math.max(0, (vh * .55 - r.bottom) / (vh * .35) + 1));
-      const k = 1 - Math.min(1, Math.max(0, (r.bottom - vh * .1) / (vh * .8)));
+      const k = r.bottom > vh * .45 ? 0 : 1; // due soli posti: accanto al Mac oppure nell'angolo (la molla fa il passaggio)
       return { x: hx + (sx - hx) * k, y: hy + (sy - hy) * k, side: k > .5 ? (sx + s / 2 < vw / 2 ? "l" : "r") : "l", t, hero: k < .5 };
     };
     // come si muove: una molla morbida (parte piano, arriva frenando, senza scatti) con una velocità massima.
