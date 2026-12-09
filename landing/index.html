@@ -2,9 +2,12 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aYl2nQJWt6d0A7CgT63X6VOh6k6+135P7Rcj+fFHB2g='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Keepo · Sai quanto ti costa, compri quando conviene</title>
-<meta name="description" content="Keepo trasforma ogni spesa e ogni obiettivo in ore del tuo lavoro e ti dice quando conviene comprare quello che vuoi. Su iPhone, Android e Mac, in italiano, senza collegare la banca.">
+<title>Keepo · App per risparmiare: ogni spesa in ore di lavoro</title>
+<meta name="description" content="Keepo è l'app italiana per risparmiare: ogni spesa in ore di lavoro, obiettivi e il momento giusto per comprare. iPhone, Android e Mac, senza collegare la banca.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#F3F5F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080D1A" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -22,11 +25,175 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Keepo sul MacBook, con la mascotte">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keepo · Sai quanto ti costa, compri quando conviene">
+<meta name="twitter:description" content="Ogni spesa in ore di lavoro, obiettivi di risparmio e il prezzo giusto per comprare. Su iPhone, Android e Mac.">
+<meta name="twitter:image" content="https://vers3tt.github.io/salvadanaio/landing/img/og.jpg">
+<meta name="twitter:image:alt" content="Keepo sul MacBook, con la mascotte">
 <link rel="canonical" href="https://vers3tt.github.io/salvadanaio/landing/">
+<link rel="alternate" hreflang="it" href="https://vers3tt.github.io/salvadanaio/landing/">
+<link rel="alternate" hreflang="x-default" href="https://vers3tt.github.io/salvadanaio/landing/">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
 <link rel="preload" as="image" href="img/macfront-light-home.webp" media="(prefers-color-scheme: light)">
 <link rel="preload" as="image" href="img/macfront-dark-home.webp" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js");(()=>{let d=0;const go=()=>{if(d)return;d=1;document.documentElement.classList.add("ready");setTimeout(()=>document.getElementById("splash")?.remove(),500)};addEventListener("load",go);setTimeout(go,2500)})()</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://vers3tt.github.io/salvadanaio/landing/#org",
+   "name": "Keepo",
+   "url": "https://vers3tt.github.io/salvadanaio/landing/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://vers3tt.github.io/salvadanaio/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://vers3tt.github.io/salvadanaio/landing/#site",
+   "name": "Keepo",
+   "url": "https://vers3tt.github.io/salvadanaio/landing/",
+   "inLanguage": "it-IT",
+   "publisher": {
+    "@id": "https://vers3tt.github.io/salvadanaio/landing/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://vers3tt.github.io/salvadanaio/landing/#page",
+   "url": "https://vers3tt.github.io/salvadanaio/landing/",
+   "name": "Keepo · App per risparmiare: ogni spesa in ore di lavoro",
+   "description": "Keepo è l'app italiana per risparmiare: ogni spesa in ore di lavoro, obiettivi e il momento giusto per comprare. iPhone, Android e Mac, senza collegare la banca.",
+   "inLanguage": "it-IT",
+   "isPartOf": {
+    "@id": "https://vers3tt.github.io/salvadanaio/landing/#site"
+   },
+   "about": {
+    "@id": "https://vers3tt.github.io/salvadanaio/landing/#app"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://vers3tt.github.io/salvadanaio/landing/img/og.jpg",
+    "width": 1200,
+    "height": 630
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://vers3tt.github.io/salvadanaio/landing/#app",
+   "name": "Keepo",
+   "url": "https://vers3tt.github.io/salvadanaio/",
+   "description": "App italiana di finanza personale per chi ha 18-30 anni: trasforma ogni spesa e ogni obiettivo in ore di lavoro, tiene gli obiettivi di risparmio, controlla ogni mattina il prezzo dei prodotti che vuoi e ti dice quando conviene comprarli. Non si collega alla banca.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "iOS, Android, macOS, Windows, Linux (dal browser)",
+   "browserRequirements": "Richiede un browser moderno. Si installa dalla schermata Home o dal Dock.",
+   "inLanguage": "it-IT",
+   "audience": {
+    "@type": "PeopleAudience",
+    "suggestedMinAge": 18,
+    "suggestedMaxAge": 30
+   },
+   "featureList": [
+    "Ogni spesa e ogni obiettivo convertiti in ore di lavoro",
+    "Spesa segnata in tre tocchi o con la foto dello scontrino",
+    "Obiettivi di risparmio con i giorni di lavoro che valgono",
+    "Controllo quotidiano del prezzo dal link del prodotto, con avviso al prezzo più basso",
+    "Saldo di tutti i conti e previsione a 30 giorni",
+    "Soldi da ricevere e box deposito",
+    "Spese per categoria con budget e avviso all'80%",
+    "Funziona offline e si sincronizza tra telefono e computer"
+   ],
+   "screenshot": [
+    "https://vers3tt.github.io/salvadanaio/landing/img/light-home.jpg",
+    "https://vers3tt.github.io/salvadanaio/landing/img/light-obiettivi.jpg",
+    "https://vers3tt.github.io/salvadanaio/landing/img/light-prezzo.jpg"
+   ],
+   "publisher": {
+    "@id": "https://vers3tt.github.io/salvadanaio/landing/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://vers3tt.github.io/salvadanaio/landing/#faq",
+   "inLanguage": "it-IT",
+   "isPartOf": {
+    "@id": "https://vers3tt.github.io/salvadanaio/landing/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Che cos'è Keepo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keepo è un'app italiana per tenere in ordine i propri soldi, pensata per chi ha 18-30 anni. Segni entrate e spese e ognuna diventa ore del tuo lavoro. Metti da parte per gli obiettivi e Keepo controlla ogni mattina il prezzo di quello che vuoi, per dirti quando conviene comprarlo. Non si collega alla banca. Si usa dal browser su iPhone, Android e Mac."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Come calcola le ore di lavoro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Scrivi quanto guadagni netto al mese e quante ore lavori a settimana, oppure direttamente quanto prendi all'ora. Keepo fa il conto e mostra il tempo su ogni spesa e ogni obiettivo. Il dato serve solo per il calcolo e, se non ti interessa, lo nascondi."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Serve un account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "È consigliato: con email e password i dati restano sincronizzati tra telefono e computer e non li perdi se cambi dispositivo. Puoi anche usare Keepo senza account, ma allora i dati restano solo su quel dispositivo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I miei soldi sono al sicuro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keepo non tocca i tuoi soldi: non si collega alla banca e non chiede la carta. Segna solo quello che inserisci tu, e ogni account vede solo i propri dati."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Come funziona il saldo degli obiettivi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tutto il saldo conta per ogni obiettivo: se hai 300 € e un obiettivo da 279 €, è raggiunto. Quando premi “L'ho comprato” Keepo segna l'uscita e gli altri obiettivi si aggiornano."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Che differenza c'è tra “Metti da parte” e i box deposito?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "“Metti da parte” tiene dei soldi solo per un obiettivo. I box deposito servono per i soldi da non toccare senza un obiettivo preciso, come Emergenze o Vacanze: restano nel saldo, ma non contano tra quelli liberi."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Funziona senza internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sì. Puoi segnare spese anche offline: si inviano appena torni online. La rete serve per sincronizzare, leggere i prezzi dai link e la prima lettura di uno scontrino."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Arriverà su App Store e Google Play?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Per ora no: Keepo si installa dal browser in pochi secondi e si apre a schermo intero, come un'app normale."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="splash-m mascot"><svg viewBox="16 6 68 90" aria-hidden="true"><ellipse class="m-shadow" cx="50" cy="90" rx="22" ry="4.5" fill="currentColor" opacity=".14"/><g class="m-float"><g class="m-react"><circle class="m-coin" cx="50" cy="46" r="30" fill="#162448"/><circle class="m-rim" cx="50" cy="46" r="28.20" fill="none" stroke="#46609C" stroke-width="2.40" stroke-dasharray="0.861 1.600"/><circle cx="50" cy="46" r="25.20" fill="none" stroke="#46609C" stroke-width="1.35"/><path d="M31.40 31.00A22.20 22.20 0 0 1 42.50 25.00" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.50" stroke-linecap="round"/><ellipse cx="50" cy="47.80" rx="16.80" ry="12.00" fill="#26386A"/><g class="m-nos" fill="#fff"><ellipse cx="44.00" cy="47.80" rx="3.60" ry="6.60"/><ellipse cx="56.00" cy="47.80" rx="3.60" ry="6.60"/></g></g></g></svg></div></div>
@@ -53,7 +220,7 @@
         <p class="fine">Su iPhone, Android e Mac. Si apre dal browser.</p>
       </div>
       <div class="hero-device">
-        <div class="mac mac-photo"><div class="mac-shots"><picture class="on"><source srcset="img/macfront-dark-home.webp" media="(prefers-color-scheme: dark)"><img src="img/macfront-light-home.webp" width="1600" height="1067" alt="Keepo sul Mac: la Home con il saldo, il grafico, i soldi da ricevere e i box deposito" decoding="async"></picture><picture><source srcset="img/macfront-dark-movimenti.webp" media="(prefers-color-scheme: dark)"><img src="img/macfront-light-movimenti.webp" width="1600" height="1067" alt="Keepo sul Mac: l'elenco dei movimenti" loading="lazy" decoding="async"></picture><picture><source srcset="img/macfront-dark-obiettivi.webp" media="(prefers-color-scheme: dark)"><img src="img/macfront-light-obiettivi.webp" width="1600" height="1067" alt="Keepo sul Mac: gli obiettivi con i giorni di lavoro" loading="lazy" decoding="async"></picture></div></div>
+        <div class="mac mac-photo"><div class="mac-shots"><picture class="on"><source srcset="img/macfront-dark-home.webp" media="(prefers-color-scheme: dark)"><img src="img/macfront-light-home.webp" width="1600" height="1067" alt="Keepo sul Mac: la Home con il saldo, il grafico, i soldi da ricevere e i box deposito" fetchpriority="high" decoding="async"></picture><picture><source srcset="img/macfront-dark-movimenti.webp" media="(prefers-color-scheme: dark)"><img src="img/macfront-light-movimenti.webp" width="1600" height="1067" alt="Keepo sul Mac: l'elenco dei movimenti" loading="lazy" decoding="async"></picture><picture><source srcset="img/macfront-dark-obiettivi.webp" media="(prefers-color-scheme: dark)"><img src="img/macfront-light-obiettivi.webp" width="1600" height="1067" alt="Keepo sul Mac: gli obiettivi con i giorni di lavoro" loading="lazy" decoding="async"></picture></div></div>
         <div class="seg" role="tablist" aria-label="Schermata del Mac">
           <button type="button" role="tab" aria-selected="true" data-shot="0">Home</button>
           <button type="button" role="tab" aria-selected="false" data-shot="1" tabindex="-1">Movimenti</button>
@@ -191,7 +358,8 @@
     <div class="wrap faq">
       <h2 id="q-t" class="h2">Domande.</h2>
       <div class="qas">
-        <details class="qa" open><summary>Come calcola le ore di lavoro?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Scrivi quanto guadagni netto al mese e quante ore lavori a settimana, oppure direttamente quanto prendi all'ora. Keepo fa il conto e mostra il tempo su ogni spesa e ogni obiettivo. Il dato serve solo per il calcolo e, se non ti interessa, lo nascondi.</p></div></details>
+        <details class="qa" open><summary>Che cos'è Keepo?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Keepo è un'app italiana per tenere in ordine i propri soldi, pensata per chi ha 18-30 anni. Segni entrate e spese e ognuna diventa ore del tuo lavoro. Metti da parte per gli obiettivi e Keepo controlla ogni mattina il prezzo di quello che vuoi, per dirti quando conviene comprarlo. Non si collega alla banca. Si usa dal browser su iPhone, Android e Mac.</p></div></details>
+        <details class="qa"><summary>Come calcola le ore di lavoro?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Scrivi quanto guadagni netto al mese e quante ore lavori a settimana, oppure direttamente quanto prendi all'ora. Keepo fa il conto e mostra il tempo su ogni spesa e ogni obiettivo. Il dato serve solo per il calcolo e, se non ti interessa, lo nascondi.</p></div></details>
         <details class="qa"><summary>Serve un account?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>È consigliato: con email e password i dati restano sincronizzati tra telefono e computer e non li perdi se cambi dispositivo. Puoi anche usare Keepo senza account, ma allora i dati restano solo su quel dispositivo.</p></div></details>
         <details class="qa"><summary>I miei soldi sono al sicuro?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Keepo non tocca i tuoi soldi: non si collega alla banca e non chiede la carta. Segna solo quello che inserisci tu, e ogni account vede solo i propri dati.</p></div></details>
         <details class="qa"><summary>Come funziona il saldo degli obiettivi?<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></span></summary><div class="a"><p>Tutto il saldo conta per ogni obiettivo: se hai 300 € e un obiettivo da 279 €, è raggiunto. Quando premi “L'ho comprato” Keepo segna l'uscita e gli altri obiettivi si aggiornano.</p></div></details>
