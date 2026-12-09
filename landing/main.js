@@ -34,8 +34,8 @@
     const cardLines = ["Ogni spesa la trasformo in ore di lavoro.", "Tengo il conto di quello che vuoi comprare.",
       "Ogni mattina ricontrollo il prezzo. Ti avviso io.", "Questa sono io, nell'app!", "Tutti i conti in un numero solo.",
       "Marco ti deve una pizza. Me lo ricordo io.", "Ristoranti all'80%. Andiamoci piano."];
-    const n = cards.length, SPEED = 1.15; // pixel di scorrimento verticale per ogni pixel di lato
-    let cur = -1, pinned = false, dist = 0, run = 1, top0 = 0, lefts = [];
+    const n = cards.length, SPEED = .9; // pixel di scorrimento verticale per ogni pixel di lato
+    let cur = -1, settleT = 0, lastY = 0, pinned = false, dist = 0, run = 1, top0 = 0, lefts = [];
     const setDot = i => {
       if (i === cur) return;
       if (cur !== -1) window.keepoSays?.(cardLines[i]);
@@ -45,10 +45,17 @@
     const ease = t => t < .12 ? 0 : t > .88 ? 1 : (u => u * u * (3 - 2 * u))((t - .12) / .76); // ogni scheda resta ferma solo un attimo
     const onScroll = () => {
       if (!pinned) return;
+      top0 = hl.getBoundingClientRect().top + scrollY; // ricalcolato sempre: se sopra qualcosa cambia altezza, non sballa
       const p = Math.min(1, Math.max(0, (scrollY - top0) / run)), s = p * (n - 1), i = Math.min(n - 2, Math.floor(s));
       goal = lefts[i] + (lefts[i + 1] - lefts[i]) * ease(s - i);
       setDot(Math.round(s));
       if (!slRaf) { slLast = 0; slRaf = requestAnimationFrame(glide); }
+      // se ti fermi a metà tra due schede, la pagina si posa piano sulla più vicina
+      // (verso la scheda dopo se stavi scendendo, verso quella prima se stavi salendo)
+      clearTimeout(settleT);
+      const f = s - Math.floor(s), down = scrollY >= lastY; lastY = scrollY;
+      if (p > 0 && p < 1 && f > .12 && f < .88) settleT = setTimeout(() =>
+        scrollTo({ top: top0 + run * (down ? Math.ceil(s) : Math.floor(s)) / (n - 1), behavior: reduce ? "instant" : "smooth" }), 220);
     };
     // le schede non saltano: scivolano verso il punto giusto, anche se la rotellina va a scatti
     let goal = 0, sl = 0, slRaf = 0, slLast = 0;
@@ -58,9 +65,12 @@
       if (Math.abs(goal - sl) < .5) sl = goal;
       track.scrollLeft = sl;
       slRaf = sl === goal ? 0 : requestAnimationFrame(glide);
+      if (!slRaf) window.keepoCheck?.(); // le schede si sono fermate: Keepo ricontrolla di non coprire niente
     };
+    let lastW = 0, lastH = 0;
     const layout = () => {
-      hl.classList.remove("pinned"); hl.style.height = ""; track.scrollLeft = 0; sl = goal = 0;
+      lastW = innerWidth; lastH = innerHeight;
+      hl.classList.remove("pinned"); hl.style.height = ""; track.scrollLeft = 0;
       // misura quanto è alta la sezione nella versione ferma (sul telefono le schede sono più basse)
       hl.classList.add("pinned", "measuring");
       const need = pin.offsetHeight;
@@ -74,14 +84,23 @@
       if (pinned) hl.style.height = innerHeight + run + "px";
       top0 = hl.getBoundingClientRect().top + scrollY;
       onScroll();
+      sl = goal; track.scrollLeft = sl; // dopo un ridimensionamento le schede restano dove sono, senza ripartire dalla prima
+    };
+    // sul telefono la barra degli indirizzi cambia l'altezza mentre scorri: per quello non si ricalcola niente
+    const onResize = () => {
+      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
+      layout();
     };
     const go = i => {
       if (pinned) scrollTo({ top: top0 + run * i / (n - 1) + 2, behavior: reduce ? "instant" : "smooth" });
       else { track.scrollTo({ left: lefts[i], behavior: reduce ? "instant" : "smooth" }); setDot(i); }
     };
     addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", layout);
-    addEventListener("load", layout);
+    addEventListener("resize", onResize);
+    addEventListener("load", () => {
+      layout();
+      cards.forEach(c => { const im = $("img", c); if (im) im.loading = "eager"; }); // pronte prima di scivolare dentro
+    });
     layout(); setDot(0);
     // a mano (schermi bassi): i puntini seguono la scheda visibile
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -214,10 +233,20 @@
       sayT = setTimeout(() => {
         // quando fa capolino dal bordo (sul telefono) sta zitta: il fumetto coprirebbe la pagina
         if (buddy.classList.contains("peek")) return;
-        said = text; bb.textContent = text; bb.classList.add("show");
+        bb.textContent = text;
+        if (bubbleCovers()) return; // il fumetto coprirebbe un testo o una foto: meglio stare zitta
+        said = text; bb.classList.add("show");
         sayT = setTimeout(() => bb.classList.remove("show"), 3600);
       }, delay);
     };
+    // il fumetto non deve coprire testi, prezzi o foto
+    const bubbleCovers = () => {
+      const r = bb.getBoundingClientRect();
+      if (!r.width) return false;
+      for (const fy of [.15, .5, .85]) for (const fx of [.08, .5, .92]) if (busy(r.left + r.width * fx, r.top + r.height * fy)) return true;
+      return false;
+    };
+    window.keepoCheck = () => { if (bb.classList.contains("show") && bubbleCovers()) bb.classList.remove("show"); kick(); };
     // da che lato sta in ogni sezione
     const sides = [[".good", "r"], [".hl", "l"], [".calc-sec", "r"], [".dark", "l"], ["#privacy", "r"], [".inst-sec", "l"], [".faq-sec", "r"]]
       .map(([s, side]) => [$(s), side]).filter(([el]) => el);
@@ -239,7 +268,7 @@
     let cache = null, cacheKey = "", lastScroll = 0, idleT = 0;
     addEventListener("scroll", () => {
       lastScroll = performance.now();
-      clearTimeout(idleT); idleT = setTimeout(() => kick(), 450);
+      clearTimeout(idleT); idleT = setTimeout(() => window.keepoCheck(), 450);
     }, { passive: true });
     const spot = (side, s, vw, vh, off, sx, sy) => {
       const now = performance.now(), key = vw + "x" + vh;

@@ -4,6 +4,7 @@
 
 Cose da sapere su Keepo:
 
+- Prezzo: gratis, con tutte le funzioni attuali. In futuro potrebbero esserci abbonamenti facoltativi per funzioni in più, come il collegamento automatico dei conti.
 - Lingua: italiano. Pubblico: studenti e persone al primo stipendio, 18-30 anni.
 - Ore di lavoro: scrivi quanto guadagni netto al mese e quante ore lavori a settimana (o la paga oraria); Keepo mostra il tempo di lavoro su ogni spesa e ogni obiettivo.
 - Spese: si segnano in tre tocchi o con la foto dello scontrino, letta sul dispositivo.

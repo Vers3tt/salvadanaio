@@ -301,6 +301,8 @@ footer{padding:20px 0 0;overflow:hidden}
 .hl.pinned{padding:0}
 .hl.pinned .hl-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:56px;overflow:hidden}
 .hl.pinned .track{scroll-snap-type:none;overflow-x:hidden;margin-top:28px}
+/* schermi da portatile più bassi: la scheda si accorcia all'altezza della finestra, così la sezione resta ferma anche lì */
+@media (min-width:761px){.hl.pinned .card{min-height:0;height:clamp(380px,calc(100svh - 272px),560px)}.hl.pinned .card .phone{--pw:clamp(170px,calc((100svh - 272px) * .47),262px)}}
 .skip-btn{height:52px;border-radius:999px;border:0;background:var(--soft);padding:0 20px;font:600 15px/1 var(--font);color:var(--ink);display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s}
 .skip-btn:hover{background:var(--soft-h)}
 /* nella hero il fumetto sta a sinistra, accanto ai bottoni: così non copre lo schermo del Mac */
@@ -314,7 +316,7 @@ footer{padding:20px 0 0;overflow:hidden}
   .hl.pinned .track{margin-top:18px}
   .hl.pinned .card{min-height:0;gap:20px;padding:24px 22px 0}
   .hl.pinned .card p{font-size:18px}
-  .hl.pinned .card .phone{--pw:min(190px,50vw);margin-bottom:-80px}
+  .hl.pinned .card .phone{--pw:clamp(130px,min(50vw,calc((100svh - 330px) * .47)),190px);margin-bottom:-80px}
   .hl.pinned .h2{font-size:34px}
 }
 .hl.measuring .hl-pin{position:static;height:auto}
