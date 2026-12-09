@@ -1,0 +1,27 @@
+# Keepo
+
+> Keepo è un'app italiana di finanza personale per chi ha 18-30 anni. Trasforma ogni spesa e ogni obiettivo in ore del tuo lavoro, aiuta a mettere da parte per quello che vuoi e controlla ogni mattina il prezzo dei prodotti per dirti quando conviene comprarli. Non si collega alla banca e non chiede la carta. Si usa dal browser (è una PWA) su iPhone, Android, Mac e PC.
+
+Cose da sapere su Keepo:
+
+- Lingua: italiano. Pubblico: studenti e persone al primo stipendio, 18-30 anni.
+- Ore di lavoro: scrivi quanto guadagni netto al mese e quante ore lavori a settimana (o la paga oraria); Keepo mostra il tempo di lavoro su ogni spesa e ogni obiettivo.
+- Spese: si segnano in tre tocchi o con la foto dello scontrino, letta sul dispositivo.
+- Obiettivi: tutto il saldo conta per ogni obiettivo; "L'ho comprato" segna l'uscita.
+- Prezzi: incolli il link di un prodotto, Keepo legge nome, prezzo e foto e ogni mattina ricontrolla il prezzo, avvisando quando è il più basso visto finora.
+- Saldo e previsione: tutti i conti in un numero e la previsione dei prossimi 30 giorni.
+- Altro: soldi da ricevere, box deposito (Emergenze, Vacanze), budget per categoria con avviso all'80%, una mascotte che avvisa di prezzi in calo e budget.
+- Privacy: niente banca né carta, ogni account vede solo i suoi dati, server in Europa (Supabase, Irlanda, GDPR), niente pubblicità né tracciamento, backup ed eliminazione dell'account dall'app.
+- Funziona anche offline; i dati si sincronizzano tra telefono e computer con un account (email e password). Senza account i dati restano sul dispositivo.
+- Installazione: dal browser (Safari su iPhone, Chrome su Android, Safari/Chrome/Edge su computer). Non è ancora su App Store né Google Play.
+
+## Pagine
+
+- [Presentazione di Keepo](https://vers3tt.github.io/salvadanaio/landing/): cosa fa, privacy, come si installa, domande frequenti
+- [Guida di Keepo](https://vers3tt.github.io/salvadanaio/guida/): tutte le funzioni, passo per passo
+- [Apri l'app](https://vers3tt.github.io/salvadanaio/): l'app web
+
+## Informazioni legali
+
+- [Informativa privacy](https://vers3tt.github.io/salvadanaio/privacy.html)
+- [Termini d'uso](https://vers3tt.github.io/salvadanaio/termini.html)
