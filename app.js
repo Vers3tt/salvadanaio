@@ -992,7 +992,7 @@ function renderLogin() {
   let signup = false;
   const draw = () => {
     $("#app").innerHTML = `<div class="auth"><form class="box" id="loginForm">
-      ${logoSvg()}
+      <a class="home" href="landing/" aria-label="Keepo: torna alla presentazione" title="Scopri Keepo">${logoSvg()}</a>
       <h1>${signup ? "Crea il tuo account" : "Accedi"}</h1>
       <p>${signup ? "Serve solo la prima volta. Poi accedi con la stessa email su ogni dispositivo." : "Accedi per vedere i tuoi risparmi."}</p>
       <div class="fields">
