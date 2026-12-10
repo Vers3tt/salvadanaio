@@ -232,7 +232,7 @@
       clearTimeout(sayT);
       sayT = setTimeout(() => {
         // quando fa capolino dal bordo (sul telefono) sta zitta: il fumetto coprirebbe la pagina
-        if (buddy.classList.contains("peek")) return;
+        if (buddy.classList.contains("peek") || buddy.classList.contains("gone")) return;
         bb.textContent = text;
         if (bubbleCovers()) return; // il fumetto coprirebbe un testo o una foto: meglio stare zitta
         said = text; bb.classList.add("show");
@@ -248,58 +248,42 @@
     };
     window.keepoCheck = () => { if (bb.classList.contains("show") && bubbleCovers()) bb.classList.remove("show"); kick(); };
     const size = () => buddy.offsetWidth, vw = () => document.documentElement.clientWidth;
-    // cerca un posto libero: niente prezzi, testi, foto o telefoni sotto la mascotte.
-    // Prova varie altezze sul lato della sezione, poi il bordo dello schermo; ricalcola al massimo ogni 300 ms.
-    const CONTENT = "p,h1,h2,h3,li,label,input,button,a,img,picture,summary,output,.phone,.mac,.seg,.dots,.res,.result";
+    // niente prezzi, testi, foto o telefoni sotto la mascotte
+    const CONTENT = ".card,p,h1,h2,h3,li,label,input,button,a,img,picture,summary,output,.phone,.mac,.seg,.dots,.res,.result";
     const busy = (px, py) => {
       const el = document.elementsFromPoint(px, py).find(e => !buddy.contains(e));
       return el && el.closest(CONTENT) ? 1 : 0;
     };
-    const free = (x0, y0, s) => {
+    const free = (x0, y0, s, bh = buddy.offsetHeight) => {
       // griglia fitta su tutta la moneta (e un po' di margine intorno), ombra compresa; al primo intoppo scarta il posto
-      const bh = buddy.offsetHeight;
       for (const fy of [.45, .2, .7, -.04, .95, 1.06]) for (const fx of [.5, .2, .8, -.06, 1.06]) if (busy(x0 + s * fx, y0 + bh * fy)) return false;
       return true;
     };
-    // calma: mentre scorri resta dov'è; quando ti fermi controlla il suo posto e si sposta solo se copre qualcosa
+    // calma: mentre scorri resta dov'è; quando ti fermi ricontrolla il suo posto
     let cache = null, cacheKey = "", lastScroll = 0, idleT = 0;
     addEventListener("scroll", () => {
       lastScroll = performance.now();
       clearTimeout(idleT); idleT = setTimeout(() => window.keepoCheck(), 450);
     }, { passive: true });
-    const spot = (side, s, vw, vh, off, sx, sy) => {
+    // mentre scorri Keepo sta nel margine destro, fuori dalla colonna dei testi, rimpicciolita quanto serve.
+    // Se il margine è troppo stretto (telefono, portatili piccoli) o lì passa qualcosa (le schede), si nasconde:
+    // mai sopra le scritte. Torna visibile accanto al Mac e in fondo, sopra la scritta finale.
+    const spot = (vw, vh, s, bh) => {
       const now = performance.now(), key = vw + "x" + vh;
       if (cache && key === cacheKey && now - lastScroll < 420) return cache;
-      // se l'angolo è libero torna (o resta) lì; altrimenti, se il posto dove si trova è libero, non si muove
-      if (free(sx, sy, s)) { cacheKey = key; return (cache = { x: sx, y: sy }); }
-      if (cache && key === cacheKey && !cache.peek && x > -1 && x + s < vw + 1 && free(x, y, s)) return (cache = { x, y });
-      const edge = vw < 600 ? 8 : 18, bh = buddy.offsetHeight;
-      // posti da provare: solo lungo il bordo destro, dal basso verso l'alto. Niente giri per lo schermo.
-      const cands = [], cx = vw - s - edge;
-      // sul telefono non sale nemmeno: o sta nell'angolo o fa capolino dal bordo
-      if (vw >= 600) for (let cy = sy - bh * .5; cy >= 64; cy -= bh * .5) cands.push([sy - cy, cx, cy]);
-      cands.sort((a, b) => a[0] - b[0]);
-      const ok = cands.find(([, cx, cy]) => free(cx, cy, s));
-      // nessun posto libero (succede sul telefono): si nasconde a metà dietro il bordo e fa capolino
-      const best = ok ? { x: ok[1], y: ok[2] } : { x: vw - Math.min(s * .38, 18), y: sy, peek: true };
-      cache = best; cacheKey = key;
-      return best;
+      const m = (vw - Math.min(1180, vw - 48)) / 2, fit = Math.min(s, m - 20);
+      cacheKey = key;
+      if (fit < 56) return (cache = { x: vw - s, y: vh - bh - 22, sc: 1, hide: true });
+      const k = fit / s, cx = vw - m + (m - fit) / 2, cy = vh - bh * k - 22;
+      return (cache = { x: cx, y: cy, sc: k, hide: !free(cx, cy, fit, bh * k) });
     };
     const target = () => {
-      const s = size(), vw = document.documentElement.clientWidth, vh = innerHeight;
-      // accanto al MacBook, in basso a sinistra, come se ci fosse seduta davanti
+      const s = size(), vw = document.documentElement.clientWidth, vh = innerHeight, bh = buddy.offsetHeight;
+      // in cima: accanto al MacBook, in basso a sinistra, come se ci fosse seduta davanti
       const r = mac.getBoundingClientRect();
-      const hx = Math.max(4, r.left - s * .5), hy = r.bottom - s * (vw < 600 ? 1.3 : 1.08);
-      // un solo posto fisso: in basso a destra, come un aiutante che aspetta nell'angolo.
-      // Si sposta (in su, lungo il bordo) solo se lì sotto c'è qualcosa da leggere.
-      const side = "r", off = vw < 600 ? 8 : 18, bh = buddy.offsetHeight;
-      let sx = vw - s - off, sy = vh - bh - (vw < 600 ? 14 : 22);
-      const sp = spot(side, s, vw, vh, off, sx, sy);
-      sx = sp.x; sy = sp.y;
-      // dalla hero all'angolo
-      const t = Math.min(1, Math.max(0, (vh * .55 - r.bottom) / (vh * .35) + 1));
-      const k = r.bottom > vh * .45 ? 0 : 1; // due soli posti: accanto al Mac oppure nell'angolo (la molla fa il passaggio)
-      return { x: hx + (sx - hx) * k, y: hy + (sy - hy) * k, side: k > .5 ? (sx + s / 2 < vw / 2 ? "l" : "r") : "l", t, hero: k < .5 };
+      if (r.bottom > vh * .45) return { x: Math.max(4, r.left - s * .5), y: r.bottom - s * (vw < 600 ? 1.3 : 1.08), sc: 1, side: "l", hero: true };
+      const sp = spot(vw, vh, s, bh);
+      return { ...sp, side: "r", hero: false };
     };
     // come si muove: una molla morbida (parte piano, arriva frenando, senza scatti) con una velocità massima.
     // Mentre va di lato la moneta rotola: il bordo zigrinato gira di quanto si sposta, il muso resta dritto.
@@ -310,7 +294,7 @@
     const place = (now = performance.now()) => {
       const dt = Math.min(50, last ? now - last : 16.7) / 1000; last = now;
       const g = target(), s = size();
-      let tx = g.x, ty = g.y, tsc = 1, dock = false;
+      let tx = g.x, ty = g.y, tsc = g.sc || 1, dock = false;
       if (spotEl) {
         const r = spotEl.getBoundingClientRect();
         dock = r.top < innerHeight * .8 && r.bottom > -r.height;
@@ -345,6 +329,7 @@
       buddy.style.setProperty("--lean", Math.max(-6, Math.min(6, vx * .012)).toFixed(2) + "deg");
       buddy.classList.toggle("in-hero", g.hero);
       buddy.classList.toggle("docked", dock);
+      const gone = !!g.hide && !dock; buddy.classList.toggle("gone", gone); if (gone) bb.classList.remove("show");
       const pk = x < -2 || x + s * sc > vw() + 2; buddy.classList.toggle("peek", pk); if (pk) bb.classList.remove("show");
       if (dock) bb.classList.remove("show");
       if (g.side !== lastSide) { buddy.classList.toggle("side-l", g.side === "l"); buddy.classList.toggle("side-r", g.side === "r"); lastSide = g.side; }
